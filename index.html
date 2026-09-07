@@ -13,12 +13,20 @@
 <!-- ============ NAV ============ -->
 <header class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="#home" class="logo">Youssef<span>.</span></a>
+    <a href="#home" class="logo">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26">
+          <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 8 L20 15 L16 24 L12 15 Z" fill="currentColor"/>
+        </svg>
+      </span>
+      Youssef<span>.</span>
+    </a>
     <nav class="nav-links" id="navLinks">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
       <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
       <a href="#volunteering">Volunteering</a>
       <a href="#skills">Skills</a>
       <a href="#tools">Tools</a>
@@ -46,6 +54,7 @@
     <p class="hero-role">Data Analyst &middot; Aspiring Data Scientist</p>
     <div class="hero-divider"></div>
     <p class="hero-quote">&ldquo;I turn raw data into clear, confident decisions.&rdquo;</p>
+    <p class="hero-quote-sub">From messy spreadsheets to boardroom-ready insight.</p>
 
     <div class="hero-actions">
       <a href="#projects" class="btn btn-primary">View My Work</a>
@@ -71,18 +80,27 @@
   <div class="section-inner">
     <h2 class="section-title"><span>01</span> About Me</h2>
     <p class="about-text">
-      I'm a Junior Computer Science student at Cairo University's Faculty of Computers and
-      Artificial Intelligence (GPA 3.08), building a career at the intersection of data
-      analytics and machine learning. I currently work as a Data Analyst at Star Union
-      Student Activity, where I own end-to-end BI reporting for major events, and I'm
-      spending this summer as an ML Intern at FlyRank AI and a Gen&#95;AI-themed intern at CIB.
+      Some people collect data. I turn it into decisions. That's the short version of what
+      I do &mdash; take numbers scattered across spreadsheets, forms, and systems, and turn
+      them into a dashboard someone can actually act on with confidence.
     </p>
     <p class="about-text">
-      Outside of internships, I teach Python and VEXcode to Grade 4&ndash;6 students as a
-      part-time Code Instructor at iSchool, and I was nationally recognised with the NTI
-      Excellence Award (Top 2% of 5,000+ applicants) and 2nd Place at the Star Union
-      Hackathon 2026. I'm currently building further ML depth through the Rowad Misr
-      AI &amp; Data Science track (Microsoft Machine Learning Engineer).
+      That instinct has already paid off: the <strong>NTI Excellence Award</strong> (Top 2%
+      of 5,000+ applicants), a <strong>Best Member</strong> award at Star Union for reporting
+      leadership relied on, and <strong>2nd Place</strong> at the Star Union Hackathon &mdash;
+      all before finishing university.
+    </p>
+    <p class="about-text">
+      I'm a Junior Computer Science student at Cairo University's Faculty of Computers and
+      Artificial Intelligence (GPA 3.08), currently splitting my time between an ML
+      internship at FlyRank AI, a Generative AI&ndash;themed internship at CIB, and deepening
+      my machine learning foundation through DEPI's AI &amp; Data Science track (Microsoft
+      Machine Learning Engineer) &mdash; while still teaching the next generation of coders
+      part-time at iSchool.
+    </p>
+    <p class="about-text">
+      If there's a common thread through all of it, it's this: I don't just analyze data
+      &mdash; I make it make sense to the people who have to act on it.
     </p>
   </div>
 </section>
@@ -93,38 +111,6 @@
     <h2 class="section-title"><span>02</span> Experience</h2>
 
     <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="timeline-head">
-            <h3>Data Analyst</h3>
-            <span class="timeline-date">2025 &ndash; Present</span>
-          </div>
-          <p class="timeline-org">Star Union Student Activity &ndash; Cairo University</p>
-          <ul>
-            <li>Owned end-to-end data pipeline across 3+ major events; eliminated ad-hoc requests by centralising insight delivery for leadership.</li>
-            <li>Produced 2 Power BI dashboards and 4+ Excel reports enabling real-time KPI visibility, directly shaping resource allocation and strategic decisions.</li>
-            <li>Awarded Best Member &mdash; sole recognition that cycle &mdash; for elevating output quality, analytical depth, and reporting consistency.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="timeline-head">
-            <h3>Code Instructor (Part-Time)</h3>
-            <span class="timeline-date">2026 &ndash; Present</span>
-          </div>
-          <p class="timeline-org">iSchool</p>
-          <ul>
-            <li>Joined as an Assistant Instructor and was repeatedly entrusted to independently lead classes as Acting Main Tutor whenever the main tutor was unavailable.</li>
-            <li>Teach Python fundamentals, VEXcode, and core programming concepts (functions, loops, lists) to Grade 4&ndash;6 students.</li>
-            <li>Own end-to-end delivery for assigned sessions: assess student progress via quizzes and design interactive, hands-on activities that turn theory into practice.</li>
-          </ul>
-        </div>
-      </div>
 
       <div class="timeline-item">
         <div class="timeline-dot"></div>
@@ -154,6 +140,70 @@
         </div>
       </div>
 
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-head">
+            <h3>Code Instructor (Part-Time)</h3>
+            <span class="timeline-date">2026 &ndash; Present</span>
+          </div>
+          <p class="timeline-org">iSchool</p>
+          <ul>
+            <li>Teach two national programs, DEMI (Grade 4&ndash;6) and DECI (1st Preparatory&ndash;2nd Secondary), stepping in as both Assistant and Acting Main Tutor across either program whenever needed.</li>
+            <li>DEMI: teach Python fundamentals, VEXcode, and core programming concepts (functions, loops, lists).</li>
+            <li>DECI: teach a STEM curriculum across Web Development (HTML, CSS, JavaScript), Embedded Systems, Cybersecurity, AI &amp; Data Analytics, and Digital Art tracks.</li>
+            <li>Own end-to-end delivery for assigned sessions: assess student progress via quizzes and design interactive, hands-on activities that turn theory into practice.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-head">
+            <h3>Trainee &ndash; AI &amp; Data Science Track</h3>
+            <span class="timeline-date">2026 &ndash; Present</span>
+          </div>
+          <p class="timeline-org">DEPI &ndash; Digital Egypt Pioneers Initiative</p>
+          <ul>
+            <li>Selected for a 6-month, Microsoft-affiliated Machine Learning Engineer track covering the full ML pipeline, from Python and statistics through deep learning, NLP, computer vision, and Azure AI.</li>
+            <li>Also building professional readiness through dedicated freelancing, coaching, and soft-skills tracks alongside the technical curriculum.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-head">
+            <h3>Data Analyst</h3>
+            <span class="timeline-date">2025 &ndash; Present</span>
+          </div>
+          <p class="timeline-org">Star Union Student Activity &ndash; Cairo University</p>
+          <ul>
+            <li>Owned end-to-end data pipeline across 3+ major events; eliminated ad-hoc requests by centralising insight delivery for leadership.</li>
+            <li>Produced 2 Power BI dashboards and 4+ Excel reports enabling real-time KPI visibility, directly shaping resource allocation and strategic decisions.</li>
+            <li>Awarded Best Member &mdash; sole recognition that cycle &mdash; for elevating output quality, analytical depth, and reporting consistency.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="section section-alt" id="education">
+  <div class="section-inner">
+    <h2 class="section-title"><span>03</span> Education</h2>
+    <div class="edu-card">
+      <div class="timeline-head">
+        <h3>B.Sc. Computer Science</h3>
+        <span class="timeline-date">2024 &ndash; 2028</span>
+      </div>
+      <p class="timeline-org">Cairo University &ndash; Faculty of Computers and Artificial Intelligence (FCAI)</p>
+      <p>Junior &middot; GPA: 3.08</p>
+      <p class="project-tech">Courses: Data Structures, Algorithms, OOP, Discrete Math, Statistics, Web Dev.</p>
     </div>
   </div>
 </section>
@@ -161,9 +211,22 @@
 <!-- ============ PROJECTS ============ -->
 <section class="section" id="projects">
   <div class="section-inner">
-    <h2 class="section-title"><span>03</span> Projects</h2>
+    <h2 class="section-title"><span>04</span> Projects</h2>
 
     <div class="projects-grid">
+
+      <article class="project-card">
+        <img src="StarAnalysis.jpg" alt="Star Union Workshops Analysis" class="project-thumb-img">
+        <div class="project-body">
+          <h3>Star Union Workshops Analysis</h3>
+          <p class="project-meta">2026 &middot; Power BI Dashboard</p>
+          <p>Multi-angle Power BI analysis of Star Union's workshop registrations &mdash; 393 total registrations across 24 universities and 23 faculties. Breaks down turnout by faculty, university, academic year, and membership status, and tracks daily registration trends (peaking at 115 signups/day) to surface which workshops and audiences drive engagement.</p>
+          <p class="project-tech">Power BI &middot; DAX &middot; Data Analysis</p>
+          <div class="project-links">
+            <a href="https://github.com/Yosef-Ibrahim/StarUnion-workshops-analysis.git" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </div>
+      </article>
 
       <article class="project-card">
         <!-- PLACEHOLDER: Project thumbnail.
@@ -177,19 +240,6 @@
           <div class="project-links">
             <a href="https://yosef-ibrahim.github.io/Netflix-data-set-movie-/" target="_blank" rel="noopener">Live Demo</a>
             <a href="https://github.com/Yosef-Ibrahim/Netflix-data-set-movie-" target="_blank" rel="noopener">Repository</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="img-placeholder project-thumb" data-label="Project Image"></div>
-        <div class="project-body">
-          <h3>Sales &amp; BI &ndash; Excel Analytics Project</h3>
-          <p class="project-meta">2026 &middot; Data Analysis</p>
-          <p>Full BI pipeline on real-world retail data: cleaning, segmentation, pivot modelling, and KPI dashboards &mdash; reduced manual reporting by ~60%.</p>
-          <p class="project-tech">Excel (Advanced) &middot; Power BI</p>
-          <div class="project-links">
-            <a href="https://drive.google.com/drive/folders/1AM8wvPD2abSNsIe_RxFG7Zj3Av_Ir4mC" target="_blank" rel="noopener">View Project</a>
           </div>
         </div>
       </article>
@@ -235,34 +285,18 @@
       </article>
 
       <article class="project-card">
-        <img src="StarAnalysis.jpg" alt="Star Union Workshops Analysis" class="project-thumb-img">
+        <div class="img-placeholder project-thumb" data-label="Project Image"></div>
         <div class="project-body">
-          <h3>Star Union Workshops Analysis</h3>
-          <p class="project-meta">2026 &middot; Power BI Dashboard</p>
-          <p>Multi-angle Power BI analysis of Star Union's workshop registrations &mdash; 393 total registrations across 24 universities and 23 faculties. Breaks down turnout by faculty, university, academic year, and membership status, and tracks daily registration trends (peaking at 115 signups/day) to surface which workshops and audiences drive engagement.</p>
-          <p class="project-tech">Power BI &middot; DAX &middot; Data Analysis</p>
+          <h3>Sales &amp; BI &ndash; Excel Analytics Project</h3>
+          <p class="project-meta">2026 &middot; Data Analysis</p>
+          <p>Full BI pipeline on real-world retail data: cleaning, segmentation, pivot modelling, and KPI dashboards &mdash; reduced manual reporting by ~60%.</p>
+          <p class="project-tech">Excel (Advanced) &middot; Power BI</p>
           <div class="project-links">
-            <a href="https://github.com/Yosef-Ibrahim/StarUnion-workshops-analysis.git" target="_blank" rel="noopener">Repository</a>
+            <a href="https://drive.google.com/drive/folders/1AM8wvPD2abSNsIe_RxFG7Zj3Av_Ir4mC" target="_blank" rel="noopener">View Project</a>
           </div>
         </div>
       </article>
 
-    </div>
-  </div>
-</section>
-
-<!-- ============ EDUCATION ============ -->
-<section class="section section-alt" id="education">
-  <div class="section-inner">
-    <h2 class="section-title"><span>04</span> Education</h2>
-    <div class="edu-card">
-      <div class="timeline-head">
-        <h3>B.Sc. Computer Science</h3>
-        <span class="timeline-date">2024 &ndash; 2028</span>
-      </div>
-      <p class="timeline-org">Cairo University &ndash; Faculty of Computers and Artificial Intelligence (FCAI)</p>
-      <p>Junior &middot; GPA: 3.08 &middot; Thanawya Amma: 87.57%</p>
-      <p class="project-tech">Courses: Data Structures, Algorithms, OOP, Discrete Math, Statistics, Web Dev.</p>
     </div>
   </div>
 </section>
@@ -321,27 +355,27 @@
     <h2 class="section-title"><span>07</span> Tools</h2>
     <div class="tools-grid">
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Python" src="https://cdn.simpleicons.org/python" alt="Python"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Python" src="https://cdn.simpleicons.org/python/2F6FED" alt="Python"></div>
         <span>Python</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Django" src="https://cdn.simpleicons.org/django" alt="Django"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Django" src="https://cdn.simpleicons.org/django/2F6FED" alt="Django"></div>
         <span>Django</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Jupyter" src="https://cdn.simpleicons.org/jupyter" alt="Jupyter"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Jupyter" src="https://cdn.simpleicons.org/jupyter/2F6FED" alt="Jupyter"></div>
         <span>Jupyter</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Scikit-learn" src="https://cdn.simpleicons.org/scikitlearn" alt="Scikit-learn"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Scikit-learn" src="https://cdn.simpleicons.org/scikitlearn/2F6FED" alt="Scikit-learn"></div>
         <span>Scikit-learn</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Power BI" src="https://cdn.simpleicons.org/powerbi" alt="Power BI"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Power BI" src="https://cdn.simpleicons.org/powerbi/2F6FED" alt="Power BI"></div>
         <span>Power BI</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Excel" src="https://cdn.simpleicons.org/microsoftexcel" alt="Excel"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Excel" src="https://cdn.simpleicons.org/microsoftexcel/2F6FED" alt="Excel"></div>
         <span>Excel</span>
       </div>
       <div class="tool-item">
@@ -355,31 +389,31 @@
         <span>SQL</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Git" src="https://cdn.simpleicons.org/git" alt="Git"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Git" src="https://cdn.simpleicons.org/git/2F6FED" alt="Git"></div>
         <span>Git</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Docker" src="https://cdn.simpleicons.org/docker" alt="Docker"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Docker" src="https://cdn.simpleicons.org/docker/2F6FED" alt="Docker"></div>
         <span>Docker</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Qt" src="https://cdn.simpleicons.org/qt" alt="Qt"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Qt" src="https://cdn.simpleicons.org/qt/2F6FED" alt="Qt"></div>
         <span>Qt</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Figma" src="https://cdn.simpleicons.org/figma" alt="Figma"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Figma" src="https://cdn.simpleicons.org/figma/2F6FED" alt="Figma"></div>
         <span>Figma</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Matplotlib" src="https://cdn.simpleicons.org/matplotlib" alt="Matplotlib"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Matplotlib" src="https://cdn.simpleicons.org/matplotlib/2F6FED" alt="Matplotlib"></div>
         <span>Matplotlib</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="Seaborn" src="https://cdn.simpleicons.org/seaborn" alt="Seaborn"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="Seaborn" src="https://cdn.simpleicons.org/seaborn/2F6FED" alt="Seaborn"></div>
         <span>Seaborn</span>
       </div>
       <div class="tool-item">
-        <div class="tool-icon"><img class="tool-icon-img" data-name="MS SQL Server" src="https://cdn.simpleicons.org/microsoftsqlserver" alt="MS SQL Server"></div>
+        <div class="tool-icon"><img class="tool-icon-img" data-name="MS SQL Server" src="https://cdn.simpleicons.org/microsoftsqlserver/2F6FED" alt="MS SQL Server"></div>
         <span>MS SQL Server</span>
       </div>
     </div>
@@ -392,9 +426,23 @@
     <h2 class="section-title"><span>08</span> Certifications</h2>
     <div class="cert-grid">
       <div class="cert-card">
-        <h3>Rowad Misr &ndash; AI &amp; Data Science Track</h3>
+        <img src="GenAI_Certificate.png" alt="Certificate of Attendance - Generative AI, CIB Summer Internship" class="cert-thumb-img">
+        <h3>Certificate of Attendance &ndash; Generative AI</h3>
+        <p class="project-meta">CIB Summer Internship Program &middot; July 2026</p>
+        <p>Acknowledges participation, completion, and understanding of the principles, approaches, and best practices of Generative AI as part of the CIB Summer Internship program.</p>
+        <a class="cert-link" href="https://drive.google.com/file/d/1H2sDDrEPcpdkktemvlxApagSZ9e6k2-_/view?usp=sharing" target="_blank" rel="noopener">View Certificate &rarr;</a>
+      </div>
+      <div class="cert-card">
+        <h3>DEPI &ndash; AI &amp; Data Science Track</h3>
         <p class="project-meta">Microsoft Machine Learning Engineer &middot; 2026</p>
         <p>National Microsoft-affiliated track covering the full ML pipeline: Python for Data Science, Statistics &amp; Linear Algebra, Machine Learning &amp; Deep Learning, NLP, Computer Vision, Azure AI Fundamentals &amp; Engineer Associate, MLOps, and a Capstone Project.</p>
+      </div>
+      <div class="cert-card">
+        <img src="HackthonCertificate.jpg" alt="Certificate of Appreciation - Star Hackathon, 2nd Place" class="cert-thumb-img">
+        <h3>Star Hackathon &ndash; 2nd Place</h3>
+        <p class="project-meta">Tech Section Heads &middot; 2026</p>
+        <p>Certificate of Appreciation for valuable participation and creative contribution to the Star Hackathon, awarded for the ATHATHI project.</p>
+        <a class="cert-link" href="https://drive.google.com/file/d/1Bi9aVKtR_96n1kED7hbV67a1VQJkPo_s/view?usp=drive_link" target="_blank" rel="noopener">View Certificate &rarr;</a>
       </div>
       <div class="cert-card">
         <img src="ExcellenceWeb.jpg" alt="Certificate of Excellence - Web Designer, ITIDA & NTI" class="cert-thumb-img">
@@ -409,20 +457,6 @@
         <p class="project-meta">Ministry of Communications &amp; IT &middot; 2025</p>
         <p>&#9733; Top Performer &mdash; Ranked nationally.</p>
         <a class="cert-link" href="https://drive.google.com/file/d/1r60p41oFDP4xHdVJl_j9Xvmqq4tq87gV/view?usp=drive_link" target="_blank" rel="noopener">View Certificate &rarr;</a>
-      </div>
-      <div class="cert-card">
-        <img src="HackthonCertificate.jpg" alt="Certificate of Appreciation - Star Hackathon, 2nd Place" class="cert-thumb-img">
-        <h3>Star Hackathon &ndash; 2nd Place</h3>
-        <p class="project-meta">Tech Section Heads &middot; 2026</p>
-        <p>Certificate of Appreciation for valuable participation and creative contribution to the Star Hackathon, awarded for the ATHATHI project.</p>
-        <a class="cert-link" href="https://drive.google.com/file/d/1Bi9aVKtR_96n1kED7hbV67a1VQJkPo_s/view?usp=drive_link" target="_blank" rel="noopener">View Certificate &rarr;</a>
-      </div>
-      <div class="cert-card">
-        <img src="GenAI_Certificate.png" alt="Certificate of Attendance - Generative AI, CIB Summer Internship" class="cert-thumb-img">
-        <h3>Certificate of Attendance &ndash; Generative AI</h3>
-        <p class="project-meta">CIB Summer Internship Program &middot; July 2026</p>
-        <p>Acknowledges participation, completion, and understanding of the principles, approaches, and best practices of Generative AI as part of the CIB Summer Internship program.</p>
-        <a class="cert-link" href="https://drive.google.com/file/d/1H2sDDrEPcpdkktemvlxApagSZ9e6k2-_/view?usp=sharing" target="_blank" rel="noopener">View Certificate &rarr;</a>
       </div>
     </div>
   </div>
