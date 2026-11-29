@@ -283,7 +283,7 @@
   function initTerminal() {
     buildTerminal(false);
     if (reduceMotion.addEventListener) {
-      reduceMotion.addEventListener('change', function (e) { buildTerminal(!e.matches); });
+      reduceMotion.addEventListener('change', function () { buildTerminal(false); });
     }
   }
 
