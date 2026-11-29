@@ -21,16 +21,28 @@
   <!-- Theme is applied before first paint to avoid a flash of the wrong theme. -->
   <script>
     (function () {
-      document.documentElement.classList.add('js');
+      var root = document.documentElement;
+      root.classList.add('js');
+
+      // Progressive-enhancement failsafe: never leave reveal-gated content hidden
+      // if the main bundle is blocked, stale, or throws before its observers start.
+      window.setTimeout(function () {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+        root.classList.add('reveal-fallback');
+      }, 1500);
+
       try {
         var saved = localStorage.getItem('portfolio-theme');
         var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-theme', theme);
+        root.setAttribute('data-theme', theme);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        root.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
+  <link rel="preload" href="assets/img/portrait.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -155,7 +167,7 @@
               <source srcset="assets/img/portrait-480.webp 480w, assets/img/portrait.webp 640w" sizes="(max-width: 720px) 100vw, 330px" type="image/webp">
               <source srcset="assets/img/portrait-480.jpg 480w, assets/img/portrait.jpg 640w" sizes="(max-width: 720px) 100vw, 330px" type="image/jpeg">
               <img src="assets/img/portrait.jpg" width="640" height="760" alt="Portrait of Youssef Ibrahim Mohamed"
-                class="hero-photo-img" fetchpriority="high">
+                class="hero-photo-img" loading="eager" decoding="async" fetchpriority="high">
             </picture>
             <figcaption class="portrait-tag">
               <span class="mono">Cairo, EG</span>
