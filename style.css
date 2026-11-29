@@ -853,10 +853,15 @@ html[data-theme="light"] .theme-icon-sun { opacity: 1; transform: scale(1) rotat
   gap: 6px;
   padding: 30px 14px 12px;
   background: linear-gradient(180deg, transparent, rgba(6, 11, 16, 0.86));
-  opacity: 0;
-  transform: translateY(8px);
+  opacity: 1;
+  transform: none;
   transition: opacity 0.3s ease, transform 0.35s var(--ease);
 }
+.js:not(.reveal-fallback) .project-metric {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.js.reveal-fallback .project-metric { opacity: 1; transform: none; }
 .project-metric span {
   font-size: 0.66rem;
   color: #EAF7F4;
