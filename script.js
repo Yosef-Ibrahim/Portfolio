@@ -159,11 +159,11 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     revealTargets.forEach(function (el) { revealObserver.observe(el); });
 
-    // Safety net: if anything is still hidden after the page settles
-    // (anchor jump, print, observer edge case) reveal it.
+    // Secondary safety net in case observer setup succeeds but misses a target.
     window.setTimeout(function () {
       revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
-    }, 8000);
+      root.classList.add('reveal-fallback');
+    }, 1500);
   } else {
     revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
   }
@@ -281,7 +281,7 @@
   }
 
   function initTerminal() {
-    buildTerminal(!prefersReduced());
+    buildTerminal(false);
     if (reduceMotion.addEventListener) {
       reduceMotion.addEventListener('change', function (e) { buildTerminal(!e.matches); });
     }
@@ -289,7 +289,7 @@
 
   if (terminalBody && !/[?&]noterm/.test(window.location.search)) {
     var startTerminal = function () {
-      window.setTimeout(initTerminal, 400);
+      initTerminal();
     };
     if (document.readyState === 'complete') startTerminal();
     else window.addEventListener('load', startTerminal, { once: true });
@@ -297,7 +297,7 @@
 
   /* ---------------- Hero canvas: drifting dot field + sparkline ---------------- */
   (function () {
-    var canvas = \#heroCanvas;
+    var canvas = $('#heroCanvas');
     if (!canvas || /[?&]nocanvas/.test(window.location.search)) return;
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
