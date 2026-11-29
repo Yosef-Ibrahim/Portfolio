@@ -1,23 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Youssef Ibrahim Mohamed | Data Analyst & Aspiring Data Scientist</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet">
+  <title>Youssef Ibrahim Mohamed | Data Analyst &amp; Aspiring Data Scientist</title>
+  <meta name="description"
+    content="Portfolio of Youssef Ibrahim Mohamed — data analyst and aspiring data scientist. Power BI dashboards, Python, SQL and ML projects with measurable results.">
+  <meta name="author" content="Youssef Ibrahim Mohamed">
+  <meta name="theme-color" content="#0F1419" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Youssef Ibrahim Mohamed | Data Analyst &amp; Aspiring Data Scientist">
+  <meta property="og:description"
+    content="I turn raw data into clear, confident decisions. Power BI, Python, SQL and ML work with real, quantified results.">
+  <meta property="og:url" content="https://yosef-ibrahim.github.io/Portfolio/">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F1419'/%3E%3Cpath d='M16 6l4.5 8L16 26l-4.5-12z' fill='%235EEAD4'/%3E%3C/svg%3E">
+
+  <!-- Theme is applied before first paint to avoid a flash of the wrong theme. -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
   <!-- ============ NAV ============ -->
   <header class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="#home" class="logo">
+    <div class="wrap nav-inner">
+      <a href="#home" class="logo" aria-label="Youssef Ibrahim — back to top">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="26" height="26">
             <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2" />
@@ -26,530 +52,1032 @@
         </span>
         Youssef<span>.</span>
       </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#projects">Projects</a>
-        <a href="#volunteering">Volunteering</a>
-        <a href="#skills">Skills</a>
-        <a href="#tools">Tools</a>
-        <a href="#certificates">Certifications</a>
-        <a href="#contact">Contact</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Sections">
+        <a href="#about"><span class="nav-num">01</span>About</a>
+        <a href="#experience"><span class="nav-num">02</span>Experience</a>
+        <a href="#education"><span class="nav-num">03</span>Education</a>
+        <a href="#projects"><span class="nav-num">04</span>Projects</a>
+        <a href="#volunteering"><span class="nav-num">05</span>Volunteering</a>
+        <a href="#skills"><span class="nav-num">06</span>Skills</a>
+        <a href="#tools"><span class="nav-num">07</span>Tools</a>
+        <a href="#certificates"><span class="nav-num">08</span>Certifications</a>
+        <a href="#contact"><span class="nav-num">09</span>Contact</a>
       </nav>
+
       <div class="nav-right">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark / light theme">
-          <span class="theme-icon theme-icon-sun">&#9728;</span>
-          <span class="theme-icon theme-icon-moon">&#9790;</span>
+        <button type="button" class="icon-btn cmdk-btn" id="cmdkOpen" aria-label="Open quick navigation (Ctrl + K)"
+          aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <kbd>Ctrl K</kbd>
         </button>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"
+          aria-pressed="false">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">&#9728;</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">&#9790;</span>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false"
+          aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="home">
-    <div class="hero-inner-centered">
-      <img src="MyPic.jpg" alt="Youssef Ibrahim Mohamed" class="hero-photo-img">
+  <main id="main">
 
-      <h1>Youssef Ibrahim Mohamed</h1>
-      <p class="hero-role">Data Analyst &middot; Aspiring Data Scientist</p>
-      <div class="hero-divider"></div>
-      <p class="hero-quote">&ldquo;I turn raw data into clear, confident decisions.&rdquo;</p>
-      <p class="hero-quote-sub">From messy spreadsheets to boardroom-ready insight.</p>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Data Analyst &middot; Aspiring Data
+            Scientist</p>
 
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="Youssef_CV_Final.pdf" class="btn btn-outline" download>Download CV</a>
+          <h1>Youssef Ibrahim Mohamed</h1>
+
+          <p class="hero-quote">&ldquo;I turn raw data into clear, confident decisions.&rdquo;</p>
+          <p class="hero-quote-sub">From messy spreadsheets to boardroom-ready insight.</p>
+
+          <p class="hero-intro">Power BI, Python and SQL &mdash; with 15M+ records analysed, dashboards leadership
+            actually used, and a 2nd-place hackathon build. Currently an ML intern at FlyRank AI and a CS student at
+            Cairo University.</p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              View My Work
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <!-- TODO(cv): upload the CV PDF to the repo, then restore href="Youssef_CV_Final.pdf" download -->
+            <button type="button" class="btn btn-outline" data-todo="cv" aria-disabled="true"
+              title="CV upload pending — request it by email">
+              Download CV <span class="btn-note">soon</span>
+            </button>
+          </div>
+
+          <div class="hero-socials-icons">
+            <a href="mailto:youssefibrahimelisely@gmail.com" class="social-circle" aria-label="Email Youssef">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M3 6h18v12H3z" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/youssef-ibrahim-mohamed-48b068333/" target="_blank" rel="noopener"
+              class="social-circle" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8z" />
+              </svg>
+            </a>
+            <a href="https://github.com/Yosef-Ibrahim" target="_blank" rel="noopener" class="social-circle"
+              aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.25.8-.57v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6C20.2 21.4 23.5 17.1 23.5 12c0-6.35-5.15-11.5-11.5-11.5z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <figure class="portrait-frame">
+            <picture>
+              <source srcset="assets/img/portrait-480.webp 480w, assets/img/portrait.webp 640w" sizes="(max-width: 720px) 100vw, 330px" type="image/webp">
+              <source srcset="assets/img/portrait-480.jpg 480w, assets/img/portrait.jpg 640w" sizes="(max-width: 720px) 100vw, 330px" type="image/jpeg">
+              <img src="assets/img/portrait.jpg" width="640" height="760" alt="Portrait of Youssef Ibrahim Mohamed"
+                class="hero-photo-img" fetchpriority="high">
+            </picture>
+            <figcaption class="portrait-tag">
+              <span class="mono">Cairo, EG</span>
+              <span>Open to Data / BI / ML roles</span>
+            </figcaption>
+          </figure>
+
+          <div class="terminal" id="terminal" aria-label="Terminal demo">
+            <div class="terminal-bar" aria-hidden="true">
+              <span class="t-dot t-red"></span><span class="t-dot t-amber"></span><span class="t-dot t-green"></span>
+              <span class="terminal-title">youssef@portfolio &mdash; python</span>
+            </div>
+            <pre class="terminal-body" id="terminalBody" aria-hidden="true">&gt;&gt;&gt; import pandas as pd
+&gt;&gt;&gt; df = pd.read_csv("raw_data.csv")
+&gt;&gt;&gt; insight = df.clean().model().visualize()
+# decisions, not spreadsheets.</pre>
+            <p class="sr-only">Terminal example: import pandas, read a CSV, clean, model and visualise the data, and
+              the takeaway is decisions, not spreadsheets.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="hero-socials-icons">
-        <a href="mailto:youssefibrahimelisely@gmail.com" class="social-circle" aria-label="Email">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 6h18v12H3z" />
-            <path d="M3 7l9 6 9-6" />
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/youssef-ibrahim-mohamed-48b068333/" target="_blank" rel="noopener"
-          class="social-circle" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-            <path
-              d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8z" />
-          </svg>
-        </a>
-        <a href="https://github.com/Yosef-Ibrahim" target="_blank" rel="noopener" class="social-circle"
-          aria-label="GitHub">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-            <path
-              d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.25.8-.57v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6C20.2 21.4 23.5 17.1 23.5 12c0-6.35-5.15-11.5-11.5-11.5z" />
-          </svg>
-        </a>
+      <!-- Metrics -->
+      <div class="wrap">
+        <dl class="metrics" id="metrics" aria-label="Selected results">
+          <div class="metric">
+            <dt>Audience votes modelled</dt>
+            <dd><span class="metric-value mono" data-count="15" data-suffix="M+">15M+</span></dd>
+          </div>
+          <div class="metric">
+            <dt>Modelled profit</dt>
+            <dd><span class="metric-value mono" data-count="377" data-prefix="$" data-suffix="B">$377B</span></dd>
+          </div>
+          <div class="metric">
+            <dt>Global ROI</dt>
+            <dd><span class="metric-value mono" data-count="2.22" data-decimals="2" data-suffix="x">2.22x</span></dd>
+          </div>
+          <div class="metric">
+            <dt>Workshop registrations</dt>
+            <dd><span class="metric-value mono" data-count="393">393</span></dd>
+          </div>
+          <div class="metric">
+            <dt>NTI excellence &mdash; nationwide</dt>
+            <dd><span class="metric-value mono" data-count="2" data-prefix="Top " data-suffix="%">Top 2%</span></dd>
+          </div>
+          <div class="metric">
+            <dt>Less manual reporting</dt>
+            <dd><span class="metric-value mono" data-count="60" data-prefix="~" data-suffix="%">~60%</span></dd>
+          </div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="section" id="about">
-    <div class="section-inner">
-      <h2 class="section-title"><span>01</span> About Me</h2>
-      <p class="about-text">
-        Some people collect data. I turn it into decisions. That's the short version of what
-        I do &mdash; take numbers scattered across spreadsheets, forms, and systems, and turn
-        them into a dashboard someone can actually act on with confidence.
-      </p>
-      <p class="about-text">
-        That instinct has already paid off: the <strong>NTI Excellence Award</strong> (Top 2%
-        of 5,000+ applicants), a <strong>Best Member</strong> award at Star Union for reporting
-        leadership relied on, and <strong>2nd Place</strong> at the Star Union Hackathon &mdash;
-        all before finishing university.
-      </p>
-      <p class="about-text">
-        I'm a Junior Computer Science student at Cairo University's Faculty of Computers and
-        Artificial Intelligence (GPA 3.08), currently splitting my time between an ML
-        internship at FlyRank AI, a Generative AI&ndash;themed internship at CIB, and deepening
-        my machine learning foundation through DEPI's AI &amp; Data Science track (Microsoft
-        Machine Learning Engineer) &mdash; while still teaching the next generation of coders
-        part-time at iSchool.
-      </p>
-      <p class="about-text">
-        If there's a common thread through all of it, it's this: I don't just analyze data
-        &mdash; I make it make sense to the people who have to act on it.
-      </p>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="section section-alt" id="experience">
-    <div class="section-inner">
-      <h2 class="section-title"><span>02</span> Experience</h2>
-
-      <div class="timeline">
-
-
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-head">
-              <h3>Code Instructor (Part-Time)</h3>
-              <span class="timeline-date">2026 &ndash; Present</span>
-            </div>
-            <p class="timeline-org">iSchool</p>
-            <ul>
-              <li>Teach two national programs, DEMI (Grade 4&ndash;6) and DECI (1st Preparatory&ndash;2nd Secondary),
-                stepping in as both Assistant and Acting Main Tutor across either program whenever needed.</li>
-              <li>DEMI: teach Python fundamentals, VEXcode, and core programming concepts (functions, loops, lists).
-              </li>
-              <li>DECI: teach a STEM curriculum across Web Development (HTML, CSS, JavaScript), Embedded Systems,
-                Cybersecurity, AI &amp; Data Analytics, and Digital Art tracks.</li>
-              <li>Own end-to-end delivery for assigned sessions: assess student progress via quizzes and design
-                interactive, hands-on activities that turn theory into practice.</li>
-            </ul>
-          </div>
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="wrap section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker mono">01 / about</p>
+          <h2 class="section-title">About Me</h2>
         </div>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-head">
-              <h3>Trainee &ndash; AI &amp; Data Science Track</h3>
-              <span class="timeline-date">2026 &ndash; Present</span>
-            </div>
-            <p class="timeline-org">DEPI &ndash; Digital Egypt Pioneers Initiative</p>
-            <ul>
-              <li>Selected for a 6-month, Microsoft-affiliated Machine Learning Engineer track covering the full ML
-                pipeline, from Python and statistics through deep learning, NLP, computer vision, and Azure AI.</li>
-              <li>Also building professional readiness through dedicated freelancing, coaching, and soft-skills tracks
-                alongside the technical curriculum.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-head">
-              <h3>Data Analyst</h3>
-              <span class="timeline-date">2025 &ndash; Present</span>
-            </div>
-            <p class="timeline-org">Star Union Student Activity &ndash; Cairo University</p>
-            <ul>
-              <li>Owned end-to-end data pipeline across 3+ major events; eliminated ad-hoc requests by centralising
-                insight delivery for leadership.</li>
-              <li>Produced 2 Power BI dashboards and 4+ Excel reports enabling real-time KPI visibility, directly
-                shaping resource allocation and strategic decisions.</li>
-              <li>Awarded Best Member &mdash; sole recognition that cycle &mdash; for elevating output quality,
-                analytical depth, and reporting consistency.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-head">
-              <h3>ML Intern</h3>
-              <span class="timeline-date">Jul &ndash; Aug 2026</span>
-            </div>
-            <p class="timeline-org">FlyRank AI</p>
-            <ul>
-              <li>Applying machine learning techniques to real-world data pipelines as part of a summer ML internship.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-head">
-              <h3>Summer Intern &ndash; Gen&#95;AI Theme</h3>
-              <span class="timeline-date">Summer 2026</span>
-            </div>
-            <p class="timeline-org">CIB</p>
-            <ul>
-              <li>Contributing to Generative AI-themed initiatives as part of CIB's summer internship program.</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ EDUCATION ============ -->
-  <section class="section section-alt" id="education">
-    <div class="section-inner">
-      <h2 class="section-title"><span>03</span> Education</h2>
-      <div class="edu-card">
-        <div class="timeline-head">
-          <h3>B.Sc. Computer Science</h3>
-          <span class="timeline-date">2024 &ndash; 2028</span>
-        </div>
-        <p class="timeline-org">Cairo University &ndash; Faculty of Computers and Artificial Intelligence (FCAI)</p>
-        <p>Junior &middot; GPA: 3.08</p>
-        <p class="project-tech">Courses: Data Structures, Algorithms, OOP, Discrete Math, Statistics, Web Dev.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROJECTS ============ -->
-  <section class="section" id="projects">
-    <div class="section-inner">
-      <h2 class="section-title"><span>04</span> Projects</h2>
-
-      <div class="projects-grid">
-
-        <article class="project-card">
-          <img src="StarAnalysis.jpg" alt="Star Union Workshops Analysis" class="project-thumb-img">
-          <div class="project-body">
-            <h3>Star Union Workshops Analysis</h3>
-            <p class="project-meta">2026 &middot; Power BI Dashboard</p>
-            <p>Multi-angle Power BI analysis of Star Union's workshop registrations &mdash; 393 total registrations
-              across 24 universities and 23 faculties. Breaks down turnout by faculty, university, academic year, and
-              membership status, and tracks daily registration trends (peaking at 115 signups/day) to surface which
-              workshops and audiences drive engagement.</p>
-            <p class="project-tech">Power BI &middot; DAX &middot; Data Analysis</p>
-            <div class="project-links">
-              <a href="https://github.com/Yosef-Ibrahim/StarUnion-workshops-analysis.git" target="_blank"
-                rel="noopener">Repository</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <!-- PLACEHOLDER: Project thumbnail.
-             Replace this div with: <img src="images/netflix-dashboard.jpg" alt="Netflix Enterprise BI Dashboard"> -->
-          <img src="Netflix.png" alt="Netflix Enterprise BI Dashboard" class="project-thumb-img">
-          <div class="project-body">
-            <h3>Netflix Enterprise BI Dashboard</h3>
-            <p class="project-meta">2026 &middot; Power BI Portfolio</p>
-            <p>Enterprise BI solution on 15M+ audience votes with a Star Schema backend &mdash; surfaced $377B modelled
-              profit, 2.22x Global ROI, and an optimal runtime cluster (93.31 min avg.).</p>
-            <p class="project-tech">Power BI &middot; DAX &middot; Star Schema &middot; Executive UX Design</p>
-            <div class="project-links">
-              <a href="https://yosef-ibrahim.github.io/Netflix-data-set-movie-/" target="_blank" rel="noopener">Live
-                Demo</a>
-              <a href="https://github.com/Yosef-Ibrahim/Netflix-data-set-movie-" target="_blank"
-                rel="noopener">Repository</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <img src="FCAIVisualizer.png" alt="FCAI Visualizer" class="project-thumb-img">
-          <div class="project-body">
-            <h3>FCAI Visualizer</h3>
-            <p class="project-meta">2026 &middot; Data Visualization Tool</p>
-            <p>Interactive academic dataset explorer with dynamic filtering and drill-down charts for Cairo University
-              students.</p>
-            <p class="project-tech">Python &middot; Matplotlib &middot; Seaborn &middot; Git</p>
-            <div class="project-links">
-              <a href="https://fcai-visualizer-ten.vercel.app/" target="_blank" rel="noopener">Live Demo</a>
-              <a href="https://github.com/Yosef-Ibrahim/FCAI-Visualizer" target="_blank" rel="noopener">Repository</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="img-placeholder project-thumb" data-label="Project Image"></div>
-          <div class="project-body">
-            <h3>ATHATHI &ndash; AI Furniture Platform <a class="badge"
-                href="https://drive.google.com/file/d/1Bi9aVKtR_96n1kED7hbV67a1VQJkPo_s/view?usp=drive_link"
-                target="_blank" rel="noopener">2nd Place</a></h3>
-            <p class="project-meta">2026 &middot; Star Hackathon</p>
-            <p>AI platform for room design, personalised furniture recommendations, and pre-purchase visualisation.</p>
-            <p class="project-tech">AI/ML &middot; Data Analysis &middot; UI/UX &middot; Git</p>
-            <div class="project-links">
-              <a href="https://github.com/ATHATHI/ATHATHI-Star-Hackathon" target="_blank" rel="noopener">Repository</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <img src="ImpactTracker.png" alt="Global Philanthropy & Impact Tracker" class="project-thumb-img">
-          <div class="project-body">
-            <h3>Global Philanthropy &amp; Impact Tracker</h3>
-            <p class="project-meta">2026 &middot; Database Engineering</p>
-            <p>5+ entity ERD with MS SQL Server via raw DDL, paired with a full C# desktop application &mdash; no ORM.
+        <div class="about-layout">
+          <div class="about-copy">
+            <p class="about-text">
+              Some people collect data. I turn it into decisions. That's the short version of what
+              I do &mdash; take numbers scattered across spreadsheets, forms, and systems, and turn
+              them into a dashboard someone can actually act on with confidence.
             </p>
-            <p class="project-tech">C# &middot; MS SQL &middot; Raw SQL &middot; ERD</p>
-            <div class="project-links">
-              <a href="https://github.com/Yosef-Ibrahim/The-Global-Philanthropy-and-Impact-Tracker" target="_blank"
-                rel="noopener">Repository</a>
-            </div>
+            <p class="about-text">
+              That instinct has already paid off: the <strong>NTI Excellence Award</strong> (Top 2%
+              of 5,000+ applicants), a <strong>Best Member</strong> award at Star Union for reporting
+              leadership relied on, and <strong>2nd Place</strong> at the Star Union Hackathon &mdash;
+              all before finishing university.
+            </p>
+            <p class="about-text">
+              I'm a Junior Computer Science student at Cairo University's Faculty of Computers and
+              Artificial Intelligence (GPA 3.08), currently splitting my time between an ML
+              internship at FlyRank AI, a Generative AI&ndash;themed internship at CIB, and deepening
+              my machine learning foundation through DEPI's AI &amp; Data Science track (Microsoft
+              Machine Learning Engineer) &mdash; while still teaching the next generation of coders
+              part-time at iSchool.
+            </p>
+            <p class="about-text">
+              If there's a common thread through all of it, it's this: I don't just analyze data
+              &mdash; I make it make sense to the people who have to act on it.
+            </p>
           </div>
-        </article>
 
-        <article class="project-card">
-          <div class="img-placeholder project-thumb" data-label="Project Image"></div>
-          <div class="project-body">
-            <h3>Sales &amp; BI &ndash; Excel Analytics Project</h3>
-            <p class="project-meta">2026 &middot; Data Analysis</p>
-            <p>Full BI pipeline on real-world retail data: cleaning, segmentation, pivot modelling, and KPI dashboards
-              &mdash; reduced manual reporting by ~60%.</p>
-            <p class="project-tech">Excel (Advanced) &middot; Power BI</p>
-            <div class="project-links">
-              <a href="https://drive.google.com/drive/folders/1AM8wvPD2abSNsIe_RxFG7Zj3Av_Ir4mC" target="_blank"
-                rel="noopener">View Project</a>
+          <aside class="about-aside reveal" aria-label="Awards">
+            <div class="award">
+              <span class="award-icon" aria-hidden="true">&#9733;</span>
+              <div>
+                <p class="award-title">NTI Excellence Award</p>
+                <p class="award-meta mono">Top 2% &middot; 5,000+ applicants</p>
+              </div>
             </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ VOLUNTEERING ============ -->
-  <section class="section" id="volunteering">
-    <div class="section-inner">
-      <h2 class="section-title"><span>05</span> Volunteering</h2>
-      <div class="edu-card">
-        <div class="timeline-head">
-          <h3>ICT Instructor &amp; Organizer</h3>
-          <span class="timeline-date">Jan &ndash; Feb 2025</span>
+            <div class="award">
+              <span class="award-icon" aria-hidden="true">&#9733;</span>
+              <div>
+                <p class="award-title">Best Member &mdash; Star Union</p>
+                <p class="award-meta mono">Sole recognition that cycle</p>
+              </div>
+            </div>
+            <div class="award">
+              <span class="award-icon" aria-hidden="true">&#9733;</span>
+              <div>
+                <p class="award-title">Star Hackathon &mdash; 2nd Place</p>
+                <p class="award-meta mono">ATHATHI &middot; AI furniture platform</p>
+              </div>
+            </div>
+            <div class="award-note mono">GPA 3.08 &middot; FCAI, Cairo University &middot; 2024&ndash;2028</div>
+          </aside>
         </div>
-        <p class="timeline-org">Children's University Initiative &ndash; Cairo University</p>
-        <ul>
-          <li>Designed and delivered 3 coding sessions for 20+ learners; full logistics ownership &mdash; zero conflicts
-            or delays.</li>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section-alt" id="experience">
+      <div class="wrap section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker mono">02 / experience</p>
+          <h2 class="section-title">Experience</h2>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline-track" aria-hidden="true"><span id="timelineProgress"></span></div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <h3>Code Instructor (Part-Time)</h3>
+                <span class="timeline-date mono">2026 &ndash; Present</span>
+              </div>
+              <p class="timeline-org">iSchool</p>
+              <ul>
+                <li>Teach two national programs, DEMI (Grade 4&ndash;6) and DECI (1st Preparatory&ndash;2nd
+                  Secondary), stepping in as both Assistant and Acting Main Tutor across either program whenever
+                  needed.</li>
+                <li>DEMI: teach Python fundamentals, VEXcode, and core programming concepts (functions, loops,
+                  lists).</li>
+                <li>DECI: teach a STEM curriculum across Web Development (HTML, CSS, JavaScript), Embedded Systems,
+                  Cybersecurity, AI &amp; Data Analytics, and Digital Art tracks.</li>
+                <li>Own end-to-end delivery for assigned sessions: assess student progress via quizzes and design
+                  interactive, hands-on activities that turn theory into practice.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <h3>Trainee &ndash; AI &amp; Data Science Track</h3>
+                <span class="timeline-date mono">2026 &ndash; Present</span>
+              </div>
+              <p class="timeline-org">DEPI &ndash; Digital Egypt Pioneers Initiative</p>
+              <ul>
+                <li>Selected for a 6-month, Microsoft-affiliated Machine Learning Engineer track covering the full ML
+                  pipeline, from Python and statistics through deep learning, NLP, computer vision, and Azure AI.</li>
+                <li>Also building professional readiness through dedicated freelancing, coaching, and soft-skills
+                  tracks alongside the technical curriculum.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <h3>Data Analyst</h3>
+                <span class="timeline-date mono">2025 &ndash; Present</span>
+              </div>
+              <p class="timeline-org">Star Union Student Activity &ndash; Cairo University</p>
+              <ul>
+                <li>Owned end-to-end data pipeline across 3+ major events; eliminated ad-hoc requests by centralising
+                  insight delivery for leadership.</li>
+                <li>Produced 2 Power BI dashboards and 4+ Excel reports enabling real-time KPI visibility, directly
+                  shaping resource allocation and strategic decisions.</li>
+                <li>Awarded Best Member &mdash; sole recognition that cycle &mdash; for elevating output quality,
+                  analytical depth, and reporting consistency.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <h3>ML Intern</h3>
+                <span class="timeline-date mono">Jul &ndash; Aug 2026</span>
+              </div>
+              <p class="timeline-org">FlyRank AI</p>
+              <ul>
+                <li>Applying machine learning techniques to real-world data pipelines as part of a summer ML
+                  internship.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <h3>Summer Intern &ndash; Gen&#95;AI Theme</h3>
+                <span class="timeline-date mono">Summer 2026</span>
+              </div>
+              <p class="timeline-org">CIB</p>
+              <ul>
+                <li>Contributing to Generative AI-themed initiatives as part of CIB's summer internship program.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section section-alt" id="education">
+      <div class="wrap section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker mono">03 / education</p>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="edu-card reveal">
+          <div class="timeline-head">
+            <h3>B.Sc. Computer Science</h3>
+            <span class="timeline-date mono">2024 &ndash; 2028</span>
+          </div>
+          <p class="timeline-org">Cairo University &ndash; Faculty of Computers and Artificial Intelligence (FCAI)</p>
+          <p>Junior &middot; GPA: 3.08</p>
+          <p class="project-tech">Courses: Data Structures, Algorithms, OOP, Discrete Math, Statistics, Web Dev.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="wrap section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker mono">04 / projects</p>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-lead">Dashboards, databases and code &mdash; each one shipped with a measurable result.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects by type">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="powerbi" aria-pressed="false">Power BI</button>
+          <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
+          <button type="button" class="chip" data-filter="database" aria-pressed="false">Database</button>
+          <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI</button>
+          <button type="button" class="chip" data-filter="web" aria-pressed="false">Web</button>
+        </div>
+        <p class="sr-only" id="filterStatus" role="status" aria-live="polite">Showing all projects.</p>
+
+        <div class="projects-grid" id="projectsGrid">
+
+          <!-- Star Union Workshops Analysis -->
+          <article class="project-card reveal" data-cat="powerbi">
+            <div class="project-media">
+              <picture>
+                <source srcset="assets/img/starunion.webp" type="image/webp">
+                <img src="assets/img/starunion.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="Star Union workshops dashboard with registration breakdowns by faculty and university">
+              </picture>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">393 registrations</span>
+                <span class="mono">115 signups/day peak</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Power BI Dashboard</p>
+              <h3>Star Union Workshops Analysis</h3>
+              <p>Multi-angle Power BI analysis of Star Union's workshop registrations &mdash; 393 total registrations
+                across 24 universities and 23 faculties. Breaks down turnout by faculty, university, academic year, and
+                membership status, and tracks daily registration trends (peaking at 115 signups/day) to surface which
+                workshops and audiences drive engagement.</p>
+              <p class="project-tech">Power BI &middot; DAX &middot; Data Analysis</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/StarUnion-workshops-analysis.git"
+                  target="_blank" rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Netflix Enterprise BI -->
+          <article class="project-card reveal" data-cat="powerbi">
+            <div class="project-media">
+              <picture>
+                <source srcset="assets/img/netflix.webp" type="image/webp">
+                <img src="assets/img/netflix.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="Netflix enterprise BI dashboard with profit and ROI visuals">
+              </picture>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">15M+ votes</span>
+                <span class="mono">$377B profit &middot; 2.22x ROI</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Power BI Portfolio</p>
+              <h3>Netflix Enterprise BI Dashboard</h3>
+              <p>Enterprise BI solution on 15M+ audience votes with a Star Schema backend &mdash; surfaced $377B
+                modelled profit, 2.22x Global ROI, and an optimal runtime cluster (93.31 min avg.).</p>
+              <p class="project-tech">Power BI &middot; DAX &middot; Star Schema &middot; Executive UX Design</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-primary" href="https://yosef-ibrahim.github.io/Netflix-data-set-movie-/"
+                  target="_blank" rel="noopener">Live Demo</a>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Netflix-data-set-movie-"
+                  target="_blank" rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FCAI Visualizer -->
+          <article class="project-card reveal" data-cat="python web">
+            <div class="project-media">
+              <picture>
+                <source srcset="assets/img/fcai.webp" type="image/webp">
+                <img src="assets/img/fcai.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="FCAI Visualizer learning dashboard with algorithm course cards">
+              </picture>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">Algorithms &amp; data structures</span>
+                <span class="mono">Live learning platform</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Data Visualization Tool</p>
+              <h3>FCAI Visualizer</h3>
+              <p>Interactive academic dataset explorer with dynamic filtering and drill-down charts for Cairo
+                University students.</p>
+              <p class="project-tech">Python &middot; Matplotlib &middot; Seaborn &middot; Git</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-primary" href="https://fcai-visualizer-ten.vercel.app/" target="_blank"
+                  rel="noopener">Live Demo</a>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/FCAI-Visualizer" target="_blank"
+                  rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ATHATHI -->
+          <article class="project-card reveal" data-cat="ai">
+            <!-- TODO(images): owner to supply ATHATHI product screenshots -->
+            <div class="project-media">
+              <div class="media-placeholder" role="img" aria-label="Screenshots coming soon for ATHATHI">
+                <span class="media-placeholder-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="9" cy="10" r="1.6" />
+                    <path d="M4 17l5-4 4 3 3-2 4 3" />
+                  </svg>
+                </span>
+                <span>Screenshots coming soon</span>
+              </div>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">2nd Place</span>
+                <span class="mono">Star Hackathon</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Star Hackathon</p>
+              <h3>ATHATHI &ndash; AI Furniture Platform <a class="badge"
+                  href="https://drive.google.com/file/d/1Bi9aVKtR_96n1kED7hbV67a1VQJkPo_s/view?usp=drive_link"
+                  target="_blank" rel="noopener">2nd Place</a></h3>
+              <p>AI platform for room design, personalised furniture recommendations, and pre-purchase visualisation.
+              </p>
+              <p class="project-tech">AI/ML &middot; Data Analysis &middot; UI/UX &middot; Git</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost" href="https://github.com/ATHATHI/ATHATHI-Star-Hackathon" target="_blank"
+                  rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Global Philanthropy -->
+          <article class="project-card reveal" data-cat="database">
+            <div class="project-media">
+              <picture>
+                <source srcset="assets/img/impact.webp" type="image/webp">
+                <img src="assets/img/impact.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="Global Philanthropy and Impact Tracker database application interface">
+              </picture>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">5+ entity ERD</span>
+                <span class="mono">Raw SQL &middot; no ORM</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Database Engineering</p>
+              <h3>Global Philanthropy &amp; Impact Tracker</h3>
+              <p>5+ entity ERD with MS SQL Server via raw DDL, paired with a full C# desktop application &mdash; no
+                ORM.</p>
+              <p class="project-tech">C# &middot; MS SQL &middot; Raw SQL &middot; ERD</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost"
+                  href="https://github.com/Yosef-Ibrahim/The-Global-Philanthropy-and-Impact-Tracker" target="_blank"
+                  rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sales & BI Excel -->
+          <article class="project-card reveal" data-cat="powerbi">
+            <!-- TODO(images): owner to supply Excel dashboard screenshots -->
+            <div class="project-media">
+              <div class="media-placeholder" role="img" aria-label="Screenshots coming soon for the Sales and BI Excel project">
+                <span class="media-placeholder-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+                  </svg>
+                </span>
+                <span>Screenshots coming soon</span>
+              </div>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">~60% less manual reporting</span>
+                <span class="mono">Retail KPI dashboards</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Data Analysis</p>
+              <h3>Sales &amp; BI &ndash; Excel Analytics Project</h3>
+              <p>Full BI pipeline on real-world retail data: cleaning, segmentation, pivot modelling, and KPI
+                dashboards
+                &mdash; reduced manual reporting by ~60%.</p>
+              <p class="project-tech">Excel (Advanced) &middot; Power BI</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost"
+                  href="https://drive.google.com/drive/folders/1AM8wvPD2abSNsIe_RxFG7Zj3Av_Ir4mC" target="_blank"
+                  rel="noopener">View Project</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- DS-ML-Reference -->
+          <article class="project-card reveal" data-cat="python ai">
+            <!-- TODO(images): reference repo has no product screenshot; card uses a typographic cover -->
+            <div class="project-media">
+              <div class="cover cover-dsml" aria-hidden="true">
+                <span class="cover-tag mono">reference / 06 tracks</span>
+                <span class="cover-title">DS<span class="cover-accent">·</span>ML</span>
+                <span class="cover-sub mono">linear algebra → agentic AI</span>
+                <span class="cover-grid"></span>
+              </div>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">3★ on GitHub</span>
+                <span class="mono">6 learning tracks</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Open-source reference</p>
+              <h3>DS-ML-Reference</h3>
+              <p>Structured, example-driven reference for data analysis, machine learning, deep learning, agentic AI
+                and data engineering &mdash; six tracks, each with a recommended order, Markdown guides and runnable
+                notebooks.</p>
+              <p class="project-tech">Python &middot; Jupyter &middot; Markdown &middot; ML &middot; Data Engineering</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/DS-ML-Reference" target="_blank"
+                  rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CYBER_ARENA.SYS -->
+          <article class="project-card reveal" data-cat="web">
+            <div class="project-media">
+              <picture>
+                <source srcset="assets/img/cyber-arena.webp" type="image/webp">
+                <img src="assets/img/cyber-arena.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="Cyber Arena login screen with neon sci-fi styling">
+              </picture>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">Real-time multiplayer</span>
+                <span class="mono">JWT + Socket.io</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Full-stack Web App</p>
+              <h3>CYBER_ARENA.SYS <span class="badge badge-soft">repo: Mojo</span></h3>
+              <p>Full-stack real-time board-games suite with JWT accounts, Socket.io matchmaking, friends lobby,
+                persistent leaderboards (Prisma + SQLite) and a cyberpunk UI.</p>
+              <p class="project-tech">React &middot; TypeScript &middot; Node.js &middot; Socket.io &middot; Prisma</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-primary" href="https://mojo-three-teal.vercel.app/" target="_blank"
+                  rel="noopener">Live Demo</a>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Mojo" target="_blank"
+                  rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AVL / BST Visualizer -->
+          <article class="project-card reveal" data-cat="web">
+            <div class="project-media">
+              <picture>
+                <source srcset="assets/img/avl.webp" type="image/webp">
+                <img src="assets/img/avl.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="AVL tree visualizer showing a balanced tree with live height statistics">
+              </picture>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">Live tree stats</span>
+                <span class="mono">Step-by-step rotations</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Web Visualizer</p>
+              <h3>AVL &amp; BST Visualizer</h3>
+              <p>Interactive AVL/BST explorer with animated insert, delete and rebalancing, all four traversals, and
+                live node-count, height and balance readouts.</p>
+              <p class="project-tech">JavaScript &middot; Data Structures &middot; SVG/Canvas &middot; Vercel</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-primary" href="https://avl-bst-web-visualizer.vercel.app/" target="_blank"
+                  rel="noopener">Live Demo</a>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/AVL-BST-Web-Visualizer"
+                  target="_blank" rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- KOVA (private client work) -->
+          <article class="project-card project-card--private reveal" data-cat="web">
+            <!-- TODO(images): KOVA is a client project — owner will supply screenshots before this card ships images -->
+            <div class="project-media">
+              <div class="media-placeholder" role="img" aria-label="Screenshots coming soon for the KOVA store project">
+                <span class="media-placeholder-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 7h16l-1.5 12H5.5L4 7z" />
+                    <path d="M9 7a3 3 0 0 1 6 0" />
+                  </svg>
+                </span>
+                <span>Screenshots coming soon</span>
+              </div>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">Freelance / client</span>
+                <span class="mono">Arabic-first (RTL)</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Client Storefront</p>
+              <h3>KOVA Store</h3>
+              <p>Freelance e-commerce build for a Cairo knitwear label &mdash; Arabic-first (RTL) storefront with
+                bilingual Arabic/English navigation and a checkout-first landing page.</p>
+              <p class="project-tech">Front-end &middot; E-commerce &middot; RTL Layout</p>
+              <div class="project-links">
+                <span class="private-note mono">Private project, details on request</span>
+                <a class="btn btn-sm btn-ghost" href="mailto:youssefibrahimelisely@gmail.com">Ask me</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VOLUNTEERING ============ -->
+    <section class="section" id="volunteering">
+      <div class="wrap section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker mono">05 / volunteering</p>
+          <h2 class="section-title">Volunteering</h2>
+        </div>
+        <div class="edu-card reveal">
+          <div class="timeline-head">
+            <h3>ICT Instructor &amp; Organizer</h3>
+            <span class="timeline-date mono">Jan &ndash; Feb 2025</span>
+          </div>
+          <p class="timeline-org">Children's University Initiative &ndash; Cairo University</p>
+          <ul>
+            <li>Designed and delivered 3 coding sessions for 20+ learners; full logistics ownership &mdash; zero
+              conflicts or delays.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section-alt" id="skills">
+      <div class="wrap section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker mono">06 / skills</p>
+          <h2 class="section-title">Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="skill-dot" aria-hidden="true"></span>Data &amp; Analytics</h3>
+            <div class="tags">
+              <span class="skill-chip">Excel (Advanced)</span>
+              <span class="skill-chip">Power BI</span>
+              <span class="skill-chip">DAX</span>
+              <span class="skill-chip">Star Schema</span>
+              <span class="skill-chip">SQL Server</span>
+              <span class="skill-chip">Python (Pandas, NumPy)</span>
+              <span class="skill-chip">BI Reporting</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="skill-dot" aria-hidden="true"></span>Programming</h3>
+            <div class="tags">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">Django</span>
+              <span class="skill-chip">C#</span>
+              <span class="skill-chip">C++</span>
+              <span class="skill-chip">Java</span>
+              <span class="skill-chip">HTML/CSS</span>
+              <span class="skill-chip">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="skill-dot" aria-hidden="true"></span>ML / AI</h3>
+            <div class="tags">
+              <span class="skill-chip">Machine Learning</span>
+              <span class="skill-chip">Deep Learning</span>
+              <span class="skill-chip">NLP</span>
+              <span class="skill-chip">Computer Vision</span>
+              <span class="skill-chip">Azure AI</span>
+              <span class="skill-chip">MLOps</span>
+              <span class="skill-chip">Scikit-learn</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="skill-dot" aria-hidden="true"></span>Soft Skills</h3>
+            <div class="tags">
+              <span class="skill-chip">Team Leadership</span>
+              <span class="skill-chip">Scrum Master</span>
+              <span class="skill-chip">Strategic Thinking</span>
+              <span class="skill-chip">Problem Solving</span>
+              <span class="skill-chip">Communication</span>
+              <span class="skill-chip">Planning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOLS ============ -->
+    <section class="section" id="tools">
+      <div class="wrap section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker mono">07 / tools</p>
+          <h2 class="section-title">Tools</h2>
+        </div>
+
+        <ul class="tools-grid">
+          <li class="tool-item reveal">
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Python"
+                src="assets/icons/python.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-name">Python</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Django"
+                src="assets/icons/django.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-name">Django</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Jupyter"
+                src="assets/icons/jupyter.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-name">Jupyter</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Scikit-learn"
+                src="assets/icons/scikitlearn.svg" alt="" width="36" height="36"
+                loading="lazy"></span>
+            <span class="tool-name">Scikit-learn</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon">
+              <!-- Inline glyph: the Simple Icons CDN has no Power BI mark. -->
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+                <rect x="3" y="11" width="4" height="9" rx="1" />
+                <rect x="10" y="7" width="4" height="13" rx="1" />
+                <rect x="17" y="3" width="4" height="17" rx="1" />
+              </svg>
+            </span>
+            <span class="tool-name">Power BI</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon">
+              <!-- Inline glyph: the Simple Icons CDN has no Microsoft Excel mark. -->
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M3 9h18M9 9v11M15 9v11" />
+              </svg>
+            </span>
+            <span class="tool-name">Excel</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+              </svg>
+            </span>
+            <span class="tool-name">SQL</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Git"
+                src="assets/icons/git.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-name">Git</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Docker"
+                src="assets/icons/docker.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-name">Docker</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Qt" src="assets/icons/qt.svg"
+                alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-name">Qt</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Figma"
+                src="assets/icons/figma.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-name">Figma</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon">
+              <!-- Inline glyph: the Simple Icons CDN has no Matplotlib mark. -->
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+                <path d="M3 21h18" />
+                <path d="M3 15l4-5 4 3 4-7 5 4" />
+                <circle cx="7" cy="10" r="1.2" />
+                <circle cx="15" cy="6" r="1.2" />
+              </svg>
+            </span>
+            <span class="tool-name">Matplotlib</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon">
+              <!-- Inline glyph: the Simple Icons CDN has no Seaborn mark. -->
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+                <path d="M3 20V4" />
+                <path d="M3 17c3 0 3-6 6-6s3 5 6 5 3-4 6-4" />
+              </svg>
+            </span>
+            <span class="tool-name">Seaborn</span>
+          </li>
+          <li class="tool-item reveal">
+            <span class="tool-icon">
+              <!-- Inline glyph: the Simple Icons CDN has no SQL Server mark. -->
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v7c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                <path d="M4 12v7c0 1.66 3.58 3 8 3s8-1.34 8-3v-7" />
+                <path d="M8 9h8" />
+              </svg>
+            </span>
+            <span class="tool-name">MS SQL Server</span>
+          </li>
         </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ SKILLS ============ -->
-  <section class="section section-alt" id="skills">
-    <div class="section-inner">
-      <h2 class="section-title"><span>06</span> Skills</h2>
-      <div class="tags-grid">
-        <div class="tags-group">
-          <h4>Data &amp; Analytics</h4>
-          <div class="tags">
-            <span>Excel (Advanced)</span><span>Power BI</span><span>DAX</span>
-            <span>Star Schema</span><span>SQL Server</span><span>Python (Pandas, NumPy)</span>
-            <span>BI Reporting</span>
-          </div>
+    <!-- ============ CERTIFICATES ============ -->
+    <section class="section section-alt" id="certificates">
+      <div class="wrap section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker mono">08 / certifications</p>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-lead">Click any certificate to open it full size.</p>
         </div>
-        <div class="tags-group">
-          <h4>Programming</h4>
-          <div class="tags">
-            <span>Python</span><span>Django</span><span>C#</span><span>C++</span><span>Java</span>
-            <span>HTML/CSS</span><span>JavaScript</span>
-          </div>
-        </div>
-        <div class="tags-group">
-          <h4>Soft Skills</h4>
-          <div class="tags">
-            <span>Team Leadership</span><span>Scrum Master</span><span>Strategic Thinking</span>
-            <span>Problem Solving</span><span>Communication</span><span>Planning</span>
-          </div>
+
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <button type="button" class="cert-thumb" data-lightbox="assets/img/cert-genai.webp"
+              data-caption="Certificate of Attendance – Generative AI, CIB Summer Internship" aria-label="Open the CIB Generative AI certificate larger">
+              <picture>
+                <source srcset="assets/img/cert-genai.webp" type="image/webp">
+                <img src="assets/img/cert-genai.jpg" width="1400" height="990" loading="lazy" decoding="async"
+                  alt="Certificate of Attendance - Generative AI, CIB Summer Internship">
+              </picture>
+              <span class="cert-zoom" aria-hidden="true">&#43;</span>
+            </button>
+            <h3>Certificate of Attendance &ndash; Generative AI</h3>
+            <p class="project-meta mono">CIB Summer Internship Program &middot; July 2026</p>
+            <p>Acknowledges participation, completion, and understanding of the principles, approaches, and best
+              practices of Generative AI as part of the CIB Summer Internship program.</p>
+            <a class="cert-link"
+              href="https://drive.google.com/file/d/1H2sDDrEPcpdkktemvlxApagSZ9e6k2-_/view?usp=sharing" target="_blank"
+              rel="noopener">View Certificate &rarr;</a>
+          </article>
+
+          <article class="cert-card reveal">
+            <!-- No image on file for this certificate; text card kept as before. -->
+            <h3>DEPI &ndash; AI &amp; Data Science Track</h3>
+            <p class="project-meta mono">Microsoft Machine Learning Engineer &middot; 2026</p>
+            <p>National Microsoft-affiliated track covering the full ML pipeline: Python for Data Science, Statistics
+              &amp; Linear Algebra, Machine Learning &amp; Deep Learning, NLP, Computer Vision, Azure AI Fundamentals
+              &amp; Engineer Associate, MLOps, and a Capstone Project.</p>
+          </article>
+
+          <article class="cert-card reveal">
+            <button type="button" class="cert-thumb" data-lightbox="assets/img/cert-hackathon.webp"
+              data-caption="Certificate of Appreciation – Star Hackathon, 2nd Place" aria-label="Open the Star Hackathon certificate larger">
+              <picture>
+                <source srcset="assets/img/cert-hackathon.webp" type="image/webp">
+                <img src="assets/img/cert-hackathon.jpg" width="1400" height="990" loading="lazy" decoding="async"
+                  alt="Certificate of Appreciation - Star Hackathon, 2nd Place">
+              </picture>
+              <span class="cert-zoom" aria-hidden="true">&#43;</span>
+            </button>
+            <h3>Star Hackathon &ndash; 2nd Place</h3>
+            <p class="project-meta mono">Tech Section Heads &middot; 2026</p>
+            <p>Certificate of Appreciation for valuable participation and creative contribution to the Star Hackathon,
+              awarded for the ATHATHI project.</p>
+            <a class="cert-link" href="https://drive.google.com/file/d/1Bi9aVKtR_96n1kED7hbV67a1VQJkPo_s/view?usp=drive_link"
+              target="_blank" rel="noopener">View Certificate &rarr;</a>
+          </article>
+
+          <article class="cert-card reveal">
+            <button type="button" class="cert-thumb" data-lightbox="assets/img/cert-nti.webp"
+              data-caption="Certificate of Excellence – Web Designer, ITIDA & NTI" aria-label="Open the NTI web development certificate larger">
+              <picture>
+                <source srcset="assets/img/cert-nti.webp" type="image/webp">
+                <img src="assets/img/cert-nti.jpg" width="1400" height="990" loading="lazy" decoding="async"
+                  alt="Certificate of Excellence - Web Designer, ITIDA and NTI">
+              </picture>
+              <span class="cert-zoom" aria-hidden="true">&#43;</span>
+            </button>
+            <h3>Web Development &ndash; NTI</h3>
+            <p class="project-meta mono">2025</p>
+            <p>&#9733; Excellence Award &mdash; Top 100 of 5,000+ nationwide (Top 2%).</p>
+            <a class="cert-link"
+              href="https://drive.google.com/file/d/14m6nO4qRk4RMy7pjzyGMZkVmimInfntB/view?usp=drive_link" target="_blank"
+              rel="noopener">View Certificate &rarr;</a>
+          </article>
+
+          <article class="cert-card reveal">
+            <button type="button" class="cert-thumb" data-lightbox="assets/img/cert-cyber.webp"
+              data-caption="Cybersecurity Academy Certificate – Ministry of Communications & IT" aria-label="Open the cybersecurity certificate larger">
+              <picture>
+                <source srcset="assets/img/cert-cyber.webp" type="image/webp">
+                <img src="assets/img/cert-cyber.jpg" width="1400" height="990" loading="lazy" decoding="async"
+                  alt="Cybersecurity Academy Certificate">
+              </picture>
+              <span class="cert-zoom" aria-hidden="true">&#43;</span>
+            </button>
+            <h3>Cybersecurity Training</h3>
+            <p class="project-meta mono">Ministry of Communications &amp; IT &middot; 2025</p>
+            <p>&#9733; Top Performer &mdash; Ranked nationally.</p>
+            <a class="cert-link"
+              href="https://drive.google.com/file/d/1r60p41oFDP4xHdVJl_j9Xvmqq4tq87gV/view?usp=drive_link" target="_blank"
+              rel="noopener">View Certificate &rarr;</a>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ TOOLS ============ -->
-  <section class="section" id="tools">
-    <div class="section-inner">
-      <h2 class="section-title"><span>07</span> Tools</h2>
-      <div class="tools-grid">
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Python"
-              src="https://cdn.simpleicons.org/python/2F6FED" alt="Python"></div>
-          <span>Python</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Django"
-              src="https://cdn.simpleicons.org/django/2F6FED" alt="Django"></div>
-          <span>Django</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Jupyter"
-              src="https://cdn.simpleicons.org/jupyter/2F6FED" alt="Jupyter"></div>
-          <span>Jupyter</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Scikit-learn"
-              src="https://cdn.simpleicons.org/scikitlearn/2F6FED" alt="Scikit-learn"></div>
-          <span>Scikit-learn</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Power BI"
-              src="https://cdn.simpleicons.org/powerbi/2F6FED" alt="Power BI"></div>
-          <span>Power BI</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Excel"
-              src="https://cdn.simpleicons.org/microsoftexcel/2F6FED" alt="Excel"></div>
-          <span>Excel</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon">
-            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--blue)" stroke-width="1.6">
-              <ellipse cx="12" cy="5" rx="8" ry="3" />
-              <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
-              <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
-            </svg>
-          </div>
-          <span>SQL</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Git" src="https://cdn.simpleicons.org/git/2F6FED"
-              alt="Git"></div>
-          <span>Git</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Docker"
-              src="https://cdn.simpleicons.org/docker/2F6FED" alt="Docker"></div>
-          <span>Docker</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Qt" src="https://cdn.simpleicons.org/qt/2F6FED"
-              alt="Qt"></div>
-          <span>Qt</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Figma"
-              src="https://cdn.simpleicons.org/figma/2F6FED" alt="Figma"></div>
-          <span>Figma</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Matplotlib"
-              src="https://cdn.simpleicons.org/matplotlib/2F6FED" alt="Matplotlib"></div>
-          <span>Matplotlib</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="Seaborn"
-              src="https://cdn.simpleicons.org/seaborn/2F6FED" alt="Seaborn"></div>
-          <span>Seaborn</span>
-        </div>
-        <div class="tool-item">
-          <div class="tool-icon"><img class="tool-icon-img" data-name="MS SQL Server"
-              src="https://cdn.simpleicons.org/microsoftsqlserver/2F6FED" alt="MS SQL Server"></div>
-          <span>MS SQL Server</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CERTIFICATES ============ -->
-  <section class="section section-alt" id="certificates">
-    <div class="section-inner">
-      <h2 class="section-title"><span>08</span> Certifications</h2>
-      <div class="cert-grid">
-        <div class="cert-card">
-          <img src="GenAI_Certificate.png" alt="Certificate of Attendance - Generative AI, CIB Summer Internship"
-            class="cert-thumb-img">
-          <h3>Certificate of Attendance &ndash; Generative AI</h3>
-          <p class="project-meta">CIB Summer Internship Program &middot; July 2026</p>
-          <p>Acknowledges participation, completion, and understanding of the principles, approaches, and best practices
-            of Generative AI as part of the CIB Summer Internship program.</p>
-          <a class="cert-link" href="https://drive.google.com/file/d/1H2sDDrEPcpdkktemvlxApagSZ9e6k2-_/view?usp=sharing"
-            target="_blank" rel="noopener">View Certificate &rarr;</a>
-        </div>
-        <div class="cert-card">
-          <h3>DEPI &ndash; AI &amp; Data Science Track</h3>
-          <p class="project-meta">Microsoft Machine Learning Engineer &middot; 2026</p>
-          <p>National Microsoft-affiliated track covering the full ML pipeline: Python for Data Science, Statistics
-            &amp; Linear Algebra, Machine Learning &amp; Deep Learning, NLP, Computer Vision, Azure AI Fundamentals
-            &amp; Engineer Associate, MLOps, and a Capstone Project.</p>
-        </div>
-        <div class="cert-card">
-          <img src="HackthonCertificate.jpg" alt="Certificate of Appreciation - Star Hackathon, 2nd Place"
-            class="cert-thumb-img">
-          <h3>Star Hackathon &ndash; 2nd Place</h3>
-          <p class="project-meta">Tech Section Heads &middot; 2026</p>
-          <p>Certificate of Appreciation for valuable participation and creative contribution to the Star Hackathon,
-            awarded for the ATHATHI project.</p>
-          <a class="cert-link"
-            href="https://drive.google.com/file/d/1Bi9aVKtR_96n1kED7hbV67a1VQJkPo_s/view?usp=drive_link" target="_blank"
-            rel="noopener">View Certificate &rarr;</a>
-        </div>
-        <div class="cert-card">
-          <img src="ExcellenceWeb.jpg" alt="Certificate of Excellence - Web Designer, ITIDA & NTI"
-            class="cert-thumb-img">
-          <h3>Web Development &ndash; NTI</h3>
-          <p class="project-meta">2025</p>
-          <p>&#9733; Excellence Award &mdash; Top 100 of 5,000+ nationwide (Top 2%).</p>
-          <a class="cert-link"
-            href="https://drive.google.com/file/d/14m6nO4qRk4RMy7pjzyGMZkVmimInfntB/view?usp=drive_link" target="_blank"
-            rel="noopener">View Certificate &rarr;</a>
-        </div>
-        <div class="cert-card">
-          <img src="CyberSecurite.png" alt="Cybersecurity Academy Certificate" class="cert-thumb-img">
-          <h3>Cybersecurity Training</h3>
-          <p class="project-meta">Ministry of Communications &amp; IT &middot; 2025</p>
-          <p>&#9733; Top Performer &mdash; Ranked nationally.</p>
-          <a class="cert-link"
-            href="https://drive.google.com/file/d/1r60p41oFDP4xHdVJl_j9Xvmqq4tq87gV/view?usp=drive_link" target="_blank"
-            rel="noopener">View Certificate &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- ============ CONTACT ============ -->
   <footer class="contact" id="contact">
-    <div class="section-inner contact-inner">
-      <h2 class="section-title light"><span>09</span> Contact</h2>
+    <div class="wrap contact-inner">
+      <div class="section-head reveal">
+        <p class="section-kicker mono">09 / contact</p>
+        <h2 class="section-title">Contact</h2>
+      </div>
       <p class="contact-lead">Open to Data Analytics, BI, and Machine Learning opportunities &mdash; let's talk.</p>
+
+      <div class="contact-actions reveal">
+        <a class="btn btn-primary" href="mailto:youssefibrahimelisely@gmail.com">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7l9 6 9-6" />
+          </svg>
+          Email me
+        </a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/youssef-ibrahim-mohamed-48b068333/" target="_blank"
+          rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path
+              d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8z" />
+          </svg>
+          LinkedIn
+        </a>
+        <a class="btn btn-outline" href="https://github.com/Yosef-Ibrahim" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.25.8-.57v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6C20.2 21.4 23.5 17.1 23.5 12c0-6.35-5.15-11.5-11.5-11.5z" />
+          </svg>
+          GitHub
+        </a>
+        <a class="btn btn-outline" href="https://wa.me/201119834356" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5z" />
+            <path d="M8.5 8.8c.3-.6 1.2-.4 1.4.2l.5 1.4-.8 1c.7 1.3 1.6 2.1 2.9 2.7l1-.8 1.5.5c.6.2.8 1 .2 1.4-1.5 1-3.3.4-5-1.3-1.6-1.6-2.2-3.5-1.7-5.1z" />
+          </svg>
+          WhatsApp
+        </a>
+        <span class="btn btn-outline btn-disabled" aria-disabled="true" title="CV upload pending — request it by email">
+          CV <span class="btn-note">soon</span>
+        </span>
+      </div>
+
       <div class="contact-grid">
         <a href="mailto:youssefibrahimelisely@gmail.com" class="contact-item">
-          <span class="contact-label">Email</span>
+          <span class="contact-label mono">Email</span>
           youssefibrahimelisely@gmail.com
         </a>
         <a href="tel:+201119834356" class="contact-item">
-          <span class="contact-label">Phone</span>
+          <span class="contact-label mono">Phone</span>
           +20 111 983 4356
         </a>
         <div class="contact-item">
-          <span class="contact-label">Location</span>
+          <span class="contact-label mono">Location</span>
           El-Marg, Cairo, Egypt
         </div>
       </div>
+
       <div class="contact-socials">
         <a href="https://www.linkedin.com/in/youssef-ibrahim-mohamed-48b068333/" target="_blank"
           rel="noopener">LinkedIn</a>
@@ -561,9 +1089,34 @@
     </div>
   </footer>
 
-  <button id="backToTop" class="back-to-top" aria-label="Back to top">&uarr;</button>
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
 
-  <script src="script.js"></script>
+  <!-- Command palette -->
+  <dialog class="cmdk" id="cmdk" aria-label="Quick navigation">
+    <div class="cmdk-head">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+        aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </svg>
+      <input type="text" id="cmdkInput" placeholder="Jump to a section…" aria-label="Search sections"
+        autocomplete="off">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="cmdk-list" id="cmdkList" role="listbox" aria-label="Sections"></ul>
+    <p class="cmdk-hint mono">↑↓ to navigate · ↵ to open · Esc to close</p>
+  </dialog>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Certificate preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous certificate">&#8249;</button>
+    <img id="lightboxImg" src="assets/img/cert-genai.webp" alt="">
+    <p id="lightboxCaption" class="lightbox-caption mono"></p>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next certificate">&#8250;</button>
+  </dialog>
+
+  <script src="script.js" defer></script>
 </body>
 
 </html>
