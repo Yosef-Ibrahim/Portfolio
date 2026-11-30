@@ -9,13 +9,18 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var NO_ANIM = /[?&]noanim/.test(window.location.search);
   if (NO_ANIM) root.style.scrollBehavior = 'auto';
-  var prefersReduced = function () { return reduceMotion.matches || NO_ANIM; };
-  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
-  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  function prefersReduced() { return reduceMotion.matches || NO_ANIM; }
+
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  function cssVar(name, fallback) {
+    var v = getComputedStyle(root).getPropertyValue(name).trim();
+    return v || fallback || '';
+  }
 
   /* ---------------- Theme ---------------- */
   var themeToggle = $('#themeToggle');
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var themeMetas = $$('meta[name="theme-color"]');
 
   function syncThemeUi() {
     var isDark = root.getAttribute('data-theme') === 'dark';
@@ -23,7 +28,7 @@
       themeToggle.setAttribute('aria-pressed', String(!isDark));
       themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
     }
-    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0F1419' : '#F6F8FA');
+    themeMetas.forEach(function (m) { m.setAttribute('content', isDark ? '#131512' : '#F3F1E9'); });
   }
   syncThemeUi();
 
@@ -159,8 +164,7 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     revealTargets.forEach(function (el) { revealObserver.observe(el); });
 
-    // Safety net: if anything is still hidden after the page settles
-    // (anchor jump, print, observer edge case) reveal it.
+    // Safety net: if anything is still hidden after the page settles.
     window.setTimeout(function () {
       revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
     }, 8000);
@@ -191,7 +195,7 @@
     var target = parseFloat(el.getAttribute('data-count'));
     if (isNaN(target)) return;
     if (prefersReduced()) { el.textContent = formatValue(target, el); return; }
-    var steps = 24;
+    var steps = 26;
     var step = 0;
     var timer = window.setInterval(function () {
       step++;
@@ -288,28 +292,25 @@
   }
 
   if (terminalBody && !/[?&]noterm/.test(window.location.search)) {
-    var startTerminal = function () {
-      window.setTimeout(initTerminal, 400);
-    };
+    var startTerminal = function () { window.setTimeout(initTerminal, 400); };
     if (document.readyState === 'complete') startTerminal();
     else window.addEventListener('load', startTerminal, { once: true });
   }
 
   /* ---------------- Hero canvas: drifting dot field + sparkline ---------------- */
   (function () {
-    var canvas = \#heroCanvas;
+    var canvas = $('#heroCanvas');
     if (!canvas || /[?&]nocanvas/.test(window.location.search)) return;
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = 0, h = 0, raf = null, t = 0;
     var dots = [];
-    var accent = '#5EEAD4', blue = '#7AA2F7';
+    var accent = '#8FD3B6', blue = '#E8B07A';
 
     function readColors() {
-      var cs = getComputedStyle(root);
-      accent = cs.getPropertyValue('--accent').trim() || accent;
-      blue = cs.getPropertyValue('--accent-2').trim() || blue;
+      accent = cssVar('--accent', accent);
+      blue = cssVar('--accent-2', blue);
     }
     readColors();
     if (themeToggle) themeToggle.addEventListener('click', readColors);
@@ -335,20 +336,18 @@
 
     function draw() {
       ctx.clearRect(0, 0, w, h);
-      ctx.globalAlpha = 0.5;
       ctx.fillStyle = blue;
       for (var i = 0; i < dots.length; i++) {
         var d = dots[i];
         var dy = Math.sin(t * 0.0006 + d.phase) * 3;
-        ctx.globalAlpha = 0.18 + 0.22 * (0.5 + 0.5 * Math.sin(t * 0.0008 + d.phase));
+        ctx.globalAlpha = 0.16 + 0.2 * (0.5 + 0.5 * Math.sin(t * 0.0008 + d.phase));
         ctx.fillRect(d.x, d.y + dy, 1.4, 1.4);
       }
-      // slow sparkline
-      ctx.globalAlpha = 0.5;
+      ctx.globalAlpha = 0.45;
       ctx.strokeStyle = accent;
       ctx.lineWidth = 1.25;
       ctx.beginPath();
-      var baseY = h * 0.82;
+      var baseY = h * 0.84;
       for (var px = 0; px <= w; px += 6) {
         var py = baseY - (
           Math.sin(px * 0.011 + t * 0.0007) * 16 +
@@ -405,6 +404,238 @@
     }
   })();
 
+  /* ---------------- Algorithm lab: insertion sort ---------------- */
+  (function () {
+    var canvas = $('#labCanvas');
+    var runBtn = $('#labRun');
+    var shuffleBtn = $('#labShuffle');
+    var speedInput = $('#labSpeed');
+    var stats = $('#labStats');
+    if (!canvas || !runBtn || !shuffleBtn) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var SIZE = 30;
+    var values = [];
+    var frames = [];
+    var frameIndex = 0;
+    var playing = false;
+    var raf = null;
+    var lastTs = 0;
+    var w = 0, h = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var hasRun = false;
+
+    function randomArray() {
+      var arr = [];
+      for (var i = 0; i < SIZE; i++) arr.push(8 + Math.floor(Math.random() * 92));
+      return arr;
+    }
+
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      w = Math.max(1, Math.floor(rect.width));
+      h = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(values, -1, -1, 0);
+    }
+
+    function draw(arr, j, keyIndex, sortedCount, comps, swaps) {
+      var accent = cssVar('--accent', '#8FD3B6');
+      var warm = cssVar('--accent-2', '#E8B07A');
+      var dim = cssVar('--bar-dim', '#3A4A40');
+      ctx.clearRect(0, 0, w, h);
+      if (!arr.length) return;
+
+      var padBottom = 6;
+      var usableH = h - padBottom;
+      var gap = Math.max(2, w / arr.length * 0.22);
+      var barW = (w - gap * (arr.length - 1)) / arr.length;
+
+      ctx.strokeStyle = dim;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, usableH + 0.5);
+      ctx.lineTo(w, usableH + 0.5);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      for (var i = 0; i < arr.length; i++) {
+        var bh = Math.max(3, (arr[i] / 100) * (usableH - 12));
+        var x = i * (barW + gap);
+        var y = usableH - bh;
+        var isKey = i === keyIndex;
+        var isActive = i === j;
+        var sorted = i < sortedCount;
+
+        ctx.fillStyle = isKey ? warm : (isActive ? accent : (sorted ? accent : dim));
+        ctx.globalAlpha = isKey ? 1 : (isActive ? 1 : (sorted ? 0.34 : 0.55));
+        ctx.fillRect(x, y, barW, bh);
+        ctx.globalAlpha = 1;
+      }
+
+      if (typeof comps === 'number' && stats) {
+        stats.textContent = (playing ? 'sorting' : (sortedCount === arr.length ? 'sorted' : 'ready')) +
+          ' · ' + comps + ' comparisons · ' + swaps + ' swaps';
+      }
+    }
+
+    function buildFrames(input) {
+      var a = input.slice();
+      var out = [];
+      var comps = 0, swaps = 0;
+      for (var i = 1; i < a.length; i++) {
+        var key = a[i];
+        var j = i - 1;
+        out.push({ arr: a.slice(), j: i, key: i, sorted: i, comps: comps, swaps: swaps });
+        while (j >= 0) {
+          comps++;
+          out.push({ arr: a.slice(), j: j, key: -1, sorted: i, comps: comps, swaps: swaps });
+          if (a[j] > key) {
+            a[j + 1] = a[j];
+            swaps++;
+            out.push({ arr: a.slice(), j: j, key: -1, sorted: i, comps: comps, swaps: swaps });
+            j--;
+          } else {
+            break;
+          }
+        }
+        a[j + 1] = key;
+        out.push({ arr: a.slice(), j: -1, key: -1, sorted: i + 1, comps: comps, swaps: swaps });
+      }
+      out.push({ arr: a.slice(), j: -1, key: -1, sorted: a.length, comps: comps, swaps: swaps });
+      return out;
+    }
+
+    function frameDuration() {
+      var speed = parseInt((speedInput && speedInput.value) || '3', 10);
+      return Math.max(14, 128 - speed * 22);
+    }
+
+    function stop() {
+      playing = false;
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = null;
+      if (runBtn) runBtn.textContent = 'Run sort';
+      draw(values, -1, -1, frames.length ? frames[Math.min(frameIndex, frames.length - 1)].sorted : 0,
+        frames.length ? frames[Math.min(frameIndex, frames.length - 1)].comps : 0,
+        frames.length ? frames[Math.min(frameIndex, frames.length - 1)].swaps : 0);
+    }
+
+    function tick(ts) {
+      if (!playing) return;
+      if (!lastTs) lastTs = ts;
+      if (ts - lastTs >= frameDuration()) {
+        lastTs = ts;
+        frameIndex++;
+        if (frameIndex >= frames.length) {
+          var done = frames[frames.length - 1];
+          values = done.arr.slice();
+          playing = false;
+          raf = null;
+          if (runBtn) runBtn.textContent = 'Run sort';
+          draw(values, -1, -1, values.length, done.comps, done.swaps);
+          if (stats) stats.textContent = 'sorted · ' + done.comps + ' comparisons · ' + done.swaps + ' swaps';
+          return;
+        }
+        var f = frames[frameIndex];
+        draw(f.arr, f.j, f.key, f.sorted, f.comps, f.swaps);
+      }
+      raf = window.requestAnimationFrame(tick);
+    }
+
+    function run() {
+      if (!values.length) values = randomArray();
+      frames = buildFrames(values);
+      frameIndex = 0;
+      playing = true;
+      lastTs = 0;
+      hasRun = true;
+      if (runBtn) runBtn.textContent = 'Sorting…';
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = window.requestAnimationFrame(tick);
+    }
+
+    function shuffle() {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = null;
+      playing = false;
+      frames = [];
+      values = randomArray();
+      if (runBtn) runBtn.textContent = 'Run sort';
+      draw(values, -1, -1, 0, 0, 0);
+      if (stats) stats.textContent = 'shuffled · 0 comparisons · 0 swaps';
+    }
+
+    if (runBtn) runBtn.addEventListener('click', run);
+    if (shuffleBtn) shuffleBtn.addEventListener('click', shuffle);
+    if (speedInput) {
+      speedInput.addEventListener('input', function () {
+        if (stats && !playing) stats.textContent = 'speed ' + speedInput.value + ' · ready';
+      });
+    }
+
+    values = randomArray();
+    resize();
+    draw(values, -1, -1, 0, 0, 0);
+    if (stats) {
+      stats.textContent = prefersReduced() ? 'reduced motion · animation paused' : 'ready · 0 comparisons · 0 swaps';
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () {
+        var rect = canvas.getBoundingClientRect();
+        if (Math.abs(rect.width - w) > 1 || Math.abs(rect.height - h) > 1) resize();
+      }).observe(canvas);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+
+    if ('IntersectionObserver' in window && !prefersReduced()) {
+      var seen = false;
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !seen && !hasRun) {
+          seen = true;
+          window.setTimeout(run, 700);
+        }
+      }, { threshold: 0.35 }).observe(canvas);
+    }
+
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener('change', function (e) {
+        if (e.matches) {
+          if (raf) window.cancelAnimationFrame(raf);
+          raf = null;
+          playing = false;
+          if (runBtn) runBtn.textContent = 'Run sort';
+          if (stats) stats.textContent = 'reduced motion · animation paused';
+        }
+      });
+    }
+  })();
+
+  /* ---------------- Project pointer spotlight ---------------- */
+  (function () {
+    if (prefersReduced() || !window.matchMedia('(hover: hover)').matches) return;
+    var cards = $$('.project-card');
+    cards.forEach(function (card) {
+      var queued = false;
+      card.addEventListener('pointermove', function (e) {
+        if (queued) return;
+        queued = true;
+        window.requestAnimationFrame(function () {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          queued = false;
+        });
+      }, { passive: true });
+    });
+  })();
+
   /* ---------------- Project filters ---------------- */
   var filterButtons = $$('.filter-bar .chip');
   var projectCards = $$('#projectsGrid .project-card');
@@ -444,6 +675,8 @@
       var label = link.textContent.replace(/\s+/g, ' ').trim();
       commands.push({ label: label, href: link.getAttribute('href') });
     });
+    commands.push({ label: 'CV — read and download', href: 'cv.html' });
+    commands.push({ label: 'Design system', href: 'design.html' });
     commands.push({ label: 'Email Youssef', href: 'mailto:youssefibrahimelisely@gmail.com' });
     commands.push({ label: 'GitHub profile', href: 'https://github.com/Yosef-Ibrahim' });
     commands.push({ label: 'LinkedIn profile', href: 'https://www.linkedin.com/in/youssef-ibrahim-mohamed-48b068333/' });
@@ -582,13 +815,6 @@
       span.textContent = name.slice(0, 2).toUpperCase();
       img.replaceWith(span);
     }, { once: true });
-  });
-
-  /* ---------------- CV placeholder ---------------- */
-  $$('[data-todo="cv"]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      window.alert('The CV file is not online yet. Please email youssefibrahimelisely@gmail.com and I will send it right away.');
-    });
   });
 
   /* initial paint */

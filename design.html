@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Youssef Ibrahim</title>
+  <meta name="description" content="The palette, type scale, components and motion rules behind this portfolio.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131512'/%3E%3Cpath d='M16 6l4.5 8L16 26l-4.5-12z' fill='%238FD3B6'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ds-page { padding-block: 48px 80px; }
+    .ds-head { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .ds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 44px; }
+    .ds-block { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 22px; }
+    .ds-block h2 { font-size: 1.05rem; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .ds-note { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 16px; }
+    .ds-block h3 { font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); margin: 18px 0 8px; }
+    .swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .swatch { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .swatch i { display: block; height: 54px; }
+    .swatch span { display: block; padding: 7px 9px; font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); }
+    .ds-type > * + * { margin-top: 10px; }
+    .ds-sample-h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 650; letter-spacing: -0.04em; line-height: 1.05; }
+    .ds-sample-h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.03em; }
+    .ds-sample-body { font-size: 0.95rem; color: var(--text-muted); }
+    .ds-sample-mono { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+    .ds-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .ds-principles { display: grid; gap: 10px; }
+    .ds-principles li { color: var(--text-muted); font-size: 0.85rem; padding-left: 16px; position: relative; }
+    .ds-principles li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; background: var(--accent); border-radius: 1px; }
+    .ds-principles strong { color: var(--text); }
+    .ds-back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--accent); }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M16 8 L20 15 L16 24 L12 15 Z" fill="currentColor" />
+          </svg>
+        </span>
+        Youssef<span>.</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-cv" href="index.html">&larr; Portfolio</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">&#9789;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap ds-page">
+    <div class="ds-head">
+      <p class="section-kicker mono">design / system</p>
+      <h1 class="section-title">Field Notes</h1>
+      <p class="section-lead">A warm, low-glare palette for long reading sessions, one type pair, and motion that only
+        explains what changed. Every token below is live — flip the theme to see both sets.</p>
+    </div>
+
+    <div class="ds-grid">
+      <section class="ds-block">
+        <h2>Colour</h2>
+        <p class="ds-note">Warm neutrals instead of pure black or white, with a softened mint accent and an amber
+          second voice.</p>
+        <div class="swatches">
+          <div class="swatch"><i style="background: var(--bg)"></i><span>--bg</span></div>
+          <div class="swatch"><i style="background: var(--surface)"></i><span>--surface</span></div>
+          <div class="swatch"><i style="background: var(--surface-2)"></i><span>--surface-2</span></div>
+          <div class="swatch"><i style="background: var(--border)"></i><span>--border</span></div>
+          <div class="swatch"><i style="background: var(--text)"></i><span>--text</span></div>
+          <div class="swatch"><i style="background: var(--text-muted)"></i><span>--text-muted</span></div>
+          <div class="swatch"><i style="background: var(--accent)"></i><span>--accent</span></div>
+          <div class="swatch"><i style="background: var(--accent-2)"></i><span>--accent-2</span></div>
+        </div>
+      </section>
+
+      <section class="ds-block ds-type">
+        <h2>Typography</h2>
+        <p class="ds-note">Inter for reading and headings; JetBrains Mono for labels, metrics and code. Nothing else.</p>
+        <p class="ds-sample-mono">mono label · 0.69rem</p>
+        <p class="ds-sample-h1">Decisions, not spreadsheets.</p>
+        <p class="ds-sample-h2">Section heading</p>
+        <p class="ds-sample-body">Body copy sits at 16 px with a 1.65 line-height and a 68-character measure, so long
+          paragraphs stay comfortable on a laptop at night.</p>
+      </section>
+
+      <section class="ds-block">
+        <h2>Components</h2>
+        <p class="ds-note">One radius family, hairline borders, and hover states that lift by two pixels — never a
+          colour flash.</p>
+        <h3>Buttons &amp; chips</h3>
+        <div class="ds-row">
+          <a class="btn btn-primary btn-sm" href="index.html">Primary</a>
+          <a class="btn btn-outline btn-sm" href="index.html">Outline</a>
+          <a class="btn btn-ghost btn-sm" href="index.html">Ghost</a>
+          <span class="chip is-active">Chip</span>
+          <span class="chip">Chip</span>
+          <span class="badge">Badge</span>
+        </div>
+        <h3>Card</h3>
+        <div class="edu-card" style="padding:16px 18px">
+          <p class="project-meta mono">2026 · example</p>
+          <h3 style="font-size:0.95rem;margin-bottom:4px">Card title</h3>
+          <p style="font-size:0.84rem">Surface, hairline border, 14 px radius, soft shadow only on interaction.</p>
+        </div>
+      </section>
+
+      <section class="ds-block">
+        <h2>Principles</h2>
+        <ul class="ds-principles">
+          <li><strong>Calm by default.</strong> The page is a document first; motion never blocks reading.</li>
+          <li><strong>Motion explains.</strong> The insertion-sort lab and terminal exist because they show the work.</li>
+          <li><strong>One memorable moment.</strong> The lab is the loud thing; everything around it stays quiet.</li>
+          <li><strong>Respect the reader.</strong> Prefers-reduced-motion stops every loop, and every canvas pauses
+            off-screen.</li>
+          <li><strong>Contrast over decoration.</strong> Text keeps AA contrast in both themes; focus rings are always
+            visible.</li>
+        </ul>
+      </section>
+
+      <section class="ds-block">
+        <h2>Motion</h2>
+        <p class="ds-note">All durations use the same easing curve: cubic-bezier(.22, 1, .36, 1).</p>
+        <ul class="ds-principles">
+          <li><strong>140–300 ms</strong> hover and press feedback.</li>
+          <li><strong>450–500 ms</strong> section reveals, once each, never replayed.</li>
+          <li><strong>Continuous</strong> only the hero field, the terminal and the lab — all paused off-screen.</li>
+          <li><strong>Never</strong> parallax, auto-scrolling carousels or confetti.</li>
+        </ul>
+      </section>
+
+      <section class="ds-block">
+        <h2>Accessibility</h2>
+        <ul class="ds-principles">
+          <li>Skip link, single H1, sequential headings and a visible focus ring.</li>
+          <li>Live regions for filters, counters and the sorting demo.</li>
+          <li>Decorative canvases hidden with <span class="mono">aria-hidden</span> plus a text alternative.</li>
+          <li>Both themes are tokenised; nothing relies on colour alone.</li>
+        </ul>
+      </section>
+    </div>
+
+    <a class="ds-back" href="index.html">&larr; Back to the portfolio</a>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        btn.setAttribute('aria-pressed', String(!dark));
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('portfolio-theme', next); } catch (e) { }
+        sync();
+      });
+    })();
+  </script>
+</body>
+
+</html>

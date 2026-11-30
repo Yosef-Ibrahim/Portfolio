@@ -4,19 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Youssef Ibrahim Mohamed | Data Analyst &amp; Aspiring Data Scientist</title>
+  <title>Youssef Ibrahim Mohamed | Data Analyst, BI &amp; ML</title>
   <meta name="description"
-    content="Portfolio of Youssef Ibrahim Mohamed — data analyst and aspiring data scientist. Power BI dashboards, Python, SQL and ML projects with measurable results.">
+    content="Portfolio of Youssef Ibrahim Mohamed — data analyst and aspiring data scientist. Power BI dashboards, Python, SQL, machine learning and full-stack projects with live demos.">
   <meta name="author" content="Youssef Ibrahim Mohamed">
-  <meta name="theme-color" content="#0F1419" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131512" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F1E9" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Youssef Ibrahim Mohamed | Data Analyst &amp; Aspiring Data Scientist">
+  <meta property="og:title" content="Youssef Ibrahim Mohamed | Data Analyst, BI &amp; ML">
   <meta property="og:description"
     content="I turn raw data into clear, confident decisions. Power BI, Python, SQL and ML work with real, quantified results.">
   <meta property="og:url" content="https://yosef-ibrahim.github.io/Portfolio/">
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F1419'/%3E%3Cpath d='M16 6l4.5 8L16 26l-4.5-12z' fill='%235EEAD4'/%3E%3C/svg%3E">
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131512'/%3E%3Cpath d='M16 6l4.5 8L16 26l-4.5-12z' fill='%238FD3B6'/%3E%3C/svg%3E">
 
   <!-- Theme is applied before first paint to avoid a flash of the wrong theme. -->
   <script>
@@ -31,6 +31,7 @@
       }
     })();
   </script>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -66,6 +67,15 @@
       </nav>
 
       <div class="nav-right">
+        <a class="nav-cv" href="cv.html" aria-label="Read and download the CV">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5M9 13h6M9 17h4" />
+          </svg>
+          <span>CV</span>
+        </a>
+
         <button type="button" class="icon-btn cmdk-btn" id="cmdkOpen" aria-label="Open quick navigation (Ctrl + K)"
           aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
@@ -78,8 +88,8 @@
 
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"
           aria-pressed="false">
-          <span class="theme-icon theme-icon-sun" aria-hidden="true">&#9728;</span>
-          <span class="theme-icon theme-icon-moon" aria-hidden="true">&#9790;</span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">&#9789;</span>
         </button>
 
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false"
@@ -97,31 +107,33 @@
       <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Data Analyst &middot; Aspiring Data
-            Scientist</p>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>open to data · bi · ml roles</p>
 
           <h1>Youssef Ibrahim Mohamed</h1>
 
           <p class="hero-quote">&ldquo;I turn raw data into clear, confident decisions.&rdquo;</p>
           <p class="hero-quote-sub">From messy spreadsheets to boardroom-ready insight.</p>
 
-          <p class="hero-intro">Power BI, Python and SQL &mdash; with 15M+ records analysed, dashboards leadership
-            actually used, and a 2nd-place hackathon build. Currently an ML intern at FlyRank AI and a CS student at
-            Cairo University.</p>
+          <p class="hero-intro">Data analyst and aspiring data scientist in Cairo. Power BI, Python and SQL &mdash;
+            15M+ records analysed, dashboards leadership actually used, a 2nd-place hackathon build, and a dozen
+            shipped side projects. Currently an ML intern at FlyRank AI and a CS student at Cairo University.</p>
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">
-              View My Work
+              View my work
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
-            <!-- TODO(cv): upload the CV PDF to the repo, then restore href="Youssef_CV_Final.pdf" download -->
-            <button type="button" class="btn btn-outline" data-todo="cv" aria-disabled="true"
-              title="CV upload pending — request it by email">
-              Download CV <span class="btn-note">soon</span>
-            </button>
+            <a href="cv.html" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                <path d="M14 3v5h5M9 13h6M9 17h4" />
+              </svg>
+              Read my CV
+            </a>
           </div>
 
           <div class="hero-socials-icons">
@@ -152,8 +164,10 @@
         <div class="hero-side">
           <figure class="portrait-frame">
             <picture>
-              <source srcset="assets/img/portrait-480.webp 480w, assets/img/portrait.webp 640w" sizes="(max-width: 720px) 100vw, 330px" type="image/webp">
-              <source srcset="assets/img/portrait-480.jpg 480w, assets/img/portrait.jpg 640w" sizes="(max-width: 720px) 100vw, 330px" type="image/jpeg">
+              <source srcset="assets/img/portrait-480.webp 480w, assets/img/portrait.webp 640w"
+                sizes="(max-width: 720px) 100vw, 330px" type="image/webp">
+              <source srcset="assets/img/portrait-480.jpg 480w, assets/img/portrait.jpg 640w"
+                sizes="(max-width: 720px) 100vw, 330px" type="image/jpeg">
               <img src="assets/img/portrait.jpg" width="640" height="760" alt="Portrait of Youssef Ibrahim Mohamed"
                 class="hero-photo-img" fetchpriority="high">
             </picture>
@@ -206,6 +220,37 @@
             <dd><span class="metric-value mono" data-count="60" data-prefix="~" data-suffix="%">~60%</span></dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <!-- ============ ALGORITHM LAB ============ -->
+    <section class="lab" aria-labelledby="labTitle">
+      <div class="wrap lab-inner">
+        <div class="lab-copy">
+          <p class="section-kicker mono">live / algorithm lab</p>
+          <h2 class="lab-title" id="labTitle">Insertion sort, in motion.</h2>
+          <p class="lab-text">The same idea behind the FCAI Visualizer: watch a comparison, a shift, and a sorted
+            array happen one step at a time. Shuffle it and run it again.</p>
+          <div class="lab-controls">
+            <button type="button" class="btn btn-primary btn-sm" id="labRun">Run sort</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="labShuffle">Shuffle</button>
+            <label class="lab-speed" for="labSpeed">speed
+              <input type="range" id="labSpeed" min="1" max="5" step="1" value="3">
+            </label>
+          </div>
+          <p class="lab-stats mono" id="labStats" role="status" aria-live="polite">ready &middot; 0 comparisons
+            &middot; 0 swaps</p>
+        </div>
+        <div class="lab-stage">
+          <div class="lab-legend" aria-hidden="true">
+            <span><i class="k-accent"></i>comparing</span>
+            <span><i class="k-warm"></i>key</span>
+            <span><i class="k-dim"></i>sorted</span>
+          </div>
+          <canvas id="labCanvas" aria-hidden="true"></canvas>
+          <p class="sr-only">Animated insertion sort of a small array, with a running count of comparisons and swaps.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -399,45 +444,50 @@
         <div class="section-head reveal">
           <p class="section-kicker mono">04 / projects</p>
           <h2 class="section-title">Projects</h2>
-          <p class="section-lead">Dashboards, databases and code &mdash; each one shipped with a measurable result.</p>
+          <p class="section-lead">Dashboards, tools and code &mdash; each one shipped with a measurable result, a live
+            demo where it exists, or a repo you can read.</p>
         </div>
 
         <div class="filter-bar reveal" role="group" aria-label="Filter projects by type">
           <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="chip" data-filter="powerbi" aria-pressed="false">Power BI</button>
-          <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
-          <button type="button" class="chip" data-filter="database" aria-pressed="false">Database</button>
-          <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI</button>
+          <button type="button" class="chip" data-filter="powerbi" aria-pressed="false">Data &amp; BI</button>
           <button type="button" class="chip" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
+          <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI</button>
+          <button type="button" class="chip" data-filter="systems" aria-pressed="false">C++ / Java</button>
+          <button type="button" class="chip" data-filter="database" aria-pressed="false">Database</button>
+          <button type="button" class="chip" data-filter="private" aria-pressed="false">Private</button>
         </div>
         <p class="sr-only" id="filterStatus" role="status" aria-live="polite">Showing all projects.</p>
 
         <div class="projects-grid" id="projectsGrid">
 
-          <!-- Star Union Workshops Analysis -->
-          <article class="project-card reveal" data-cat="powerbi">
+          <!-- FCAI Visualizer -->
+          <article class="project-card reveal" data-cat="web python">
             <div class="project-media">
               <picture>
-                <source srcset="assets/img/starunion.webp" type="image/webp">
-                <img src="assets/img/starunion.jpg" width="900" height="560" loading="lazy" decoding="async"
-                  alt="Star Union workshops dashboard with registration breakdowns by faculty and university">
+                <source srcset="assets/img/fcai.webp" type="image/webp">
+                <img src="assets/img/fcai.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="FCAI Visualizer learning platform with algorithm course cards">
               </picture>
               <div class="project-metric" aria-hidden="true">
-                <span class="mono">393 registrations</span>
-                <span class="mono">115 signups/day peak</span>
+                <span class="mono">8&#9733; &middot; 4 forks</span>
+                <span class="mono">algorithms &middot; DS &middot; compression</span>
               </div>
             </div>
             <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Power BI Dashboard</p>
-              <h3>Star Union Workshops Analysis</h3>
-              <p>Multi-angle Power BI analysis of Star Union's workshop registrations &mdash; 393 total registrations
-                across 24 universities and 23 faculties. Breaks down turnout by faculty, university, academic year, and
-                membership status, and tracks daily registration trends (peaking at 115 signups/day) to surface which
-                workshops and audiences drive engagement.</p>
-              <p class="project-tech">Power BI &middot; DAX &middot; Data Analysis</p>
+              <p class="project-meta mono">2026 &middot; Learning platform &middot; updated Nov 2026</p>
+              <h3>FCAI Visualizer <span class="badge">8&#9733;</span></h3>
+              <p>Free, interactive platform for algorithms, data structures and data compression: step-by-step
+                visualisers, code walkthroughs in JavaScript, Python and C++, and built-in practice questions &mdash;
+                with an open feedback loop for students and instructors.</p>
+              <p class="project-tech">JavaScript &middot; Python &middot; C++ &middot; Data Structures &middot; AGPL-3.0
+              </p>
               <div class="project-links">
-                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/StarUnion-workshops-analysis.git"
-                  target="_blank" rel="noopener">Repo</a>
+                <a class="btn btn-sm btn-primary" href="https://fcai-visualizer-ten.vercel.app/" target="_blank"
+                  rel="noopener">Live Demo</a>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/FCAI-Visualizer" target="_blank"
+                  rel="noopener">Repo</a>
               </div>
             </div>
           </article>
@@ -470,37 +520,299 @@
             </div>
           </article>
 
-          <!-- FCAI Visualizer -->
-          <article class="project-card reveal" data-cat="python web">
+          <!-- Star Union Workshops -->
+          <article class="project-card reveal" data-cat="powerbi">
             <div class="project-media">
               <picture>
-                <source srcset="assets/img/fcai.webp" type="image/webp">
-                <img src="assets/img/fcai.jpg" width="900" height="560" loading="lazy" decoding="async"
-                  alt="FCAI Visualizer learning dashboard with algorithm course cards">
+                <source srcset="assets/img/starunion.webp" type="image/webp">
+                <img src="assets/img/starunion.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="Star Union workshops dashboard with registration breakdowns by faculty and university">
               </picture>
               <div class="project-metric" aria-hidden="true">
-                <span class="mono">Algorithms &amp; data structures</span>
-                <span class="mono">Live learning platform</span>
+                <span class="mono">393 registrations</span>
+                <span class="mono">115 signups/day peak</span>
               </div>
             </div>
             <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Data Visualization Tool</p>
-              <h3>FCAI Visualizer</h3>
-              <p>Interactive academic dataset explorer with dynamic filtering and drill-down charts for Cairo
-                University students.</p>
-              <p class="project-tech">Python &middot; Matplotlib &middot; Seaborn &middot; Git</p>
+              <p class="project-meta mono">2026 &middot; Power BI Dashboard</p>
+              <h3>Star Union Workshops Analysis</h3>
+              <p>Multi-angle Power BI analysis of Star Union's workshop registrations &mdash; 393 total registrations
+                across 24 universities and 23 faculties. Breaks down turnout by faculty, university, academic year, and
+                membership status, and tracks daily registration trends (peaking at 115 signups/day) to surface which
+                workshops and audiences drive engagement.</p>
+              <p class="project-tech">Power BI &middot; DAX &middot; Data Analysis</p>
               <div class="project-links">
-                <a class="btn btn-sm btn-primary" href="https://fcai-visualizer-ten.vercel.app/" target="_blank"
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/StarUnion-workshops-analysis.git"
+                  target="_blank" rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CYBER_ARENA.SYS -->
+          <article class="project-card reveal" data-cat="web">
+            <div class="project-media">
+              <picture>
+                <source srcset="assets/img/cyber-arena.webp" type="image/webp">
+                <img src="assets/img/cyber-arena.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="Cyber Arena login screen with neon sci-fi styling">
+              </picture>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">Real-time multiplayer</span>
+                <span class="mono">JWT + Socket.io</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Full-stack Web App</p>
+              <h3>CYBER_ARENA.SYS <span class="badge badge-soft">repo: Mojo</span></h3>
+              <p>Full-stack real-time board-games suite with JWT accounts, Socket.io matchmaking, friends lobby,
+                persistent leaderboards (Prisma + SQLite) and a cyberpunk UI.</p>
+              <p class="project-tech">React &middot; TypeScript &middot; Node.js &middot; Socket.io &middot; Prisma</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-primary" href="https://mojo-three-teal.vercel.app/" target="_blank"
                   rel="noopener">Live Demo</a>
-                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/FCAI-Visualizer" target="_blank"
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Mojo" target="_blank"
                   rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- EcoScan -->
+          <article class="project-card reveal" data-cat="web">
+            <div class="project-media">
+              <picture>
+                <source srcset="assets/ecoscan-1.jpg" type="image/jpeg">
+                <img src="assets/ecoscan-1.jpg" width="520" height="700" loading="lazy" decoding="async"
+                  alt="EcoScan mobile app concept with carbon footprint score and eco rewards">
+              </picture>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">mobile-first concept</span>
+                <span class="mono">carbon + rewards</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Mobile UI concept</p>
+              <h3>EcoScan</h3>
+              <p>A carbon-footprint scanner concept: photograph a product or receipt, see its footprint, and get
+                greener alternatives in real time &mdash; wrapped in streaks, eco-coins and tiered impact rewards.
+                Built as a mobile-first design and front-end study.</p>
+              <p class="project-tech">Mobile UI &middot; Design System &middot; Sustainability</p>
+              <div class="project-links">
+                <span class="private-note mono">Prototype &mdash; in progress</span>
+                <a class="btn btn-sm btn-ghost" href="mailto:youssefibrahimelisely@gmail.com">Ask me</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- KOVA -->
+          <article class="project-card project-card--private reveal" data-cat="web private">
+            <div class="project-media">
+              <img src="assets/img/kova.png" width="1440" height="900" loading="lazy" decoding="async"
+                alt="KOVA Arabic storefront landing page with a knitwear hero image">
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">FastAPI + admin dashboard</span>
+                <span class="mono">Arabic-first (RTL)</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Client storefront &middot; renewed Nov 2026</p>
+              <h3>KOVA Store</h3>
+              <p>Freelance e-commerce build for a Cairo knitwear label: Arabic-first RTL storefront, bilingual
+                Arabic/English navigation and a checkout-first landing page &mdash; now paired with a FastAPI storefront
+                and admin dashboard in the private repo.</p>
+              <p class="project-tech">FastAPI &middot; Arabic RTL &middot; E-commerce &middot; Admin dashboard</p>
+              <div class="project-links">
+                <span class="private-note mono">Private client project</span>
+                <a class="btn btn-sm btn-ghost" href="mailto:youssefibrahimelisely@gmail.com">Ask me</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- DS-ML-Reference -->
+          <article class="project-card reveal" data-cat="python ai">
+            <div class="project-media">
+              <div class="cover cover-dsml" aria-hidden="true">
+                <span class="cover-tag mono">reference / 06 tracks</span>
+                <span class="cover-title">DS<span class="cover-accent">&middot;</span>ML</span>
+                <span class="cover-sub mono">linear algebra &rarr; agentic AI</span>
+                <span class="cover-grid"></span>
+              </div>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">3&#9733; on GitHub</span>
+                <span class="mono">6 learning tracks</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Open-source reference</p>
+              <h3>DS-ML-Reference</h3>
+              <p>Structured, example-driven reference for data analysis, machine learning, deep learning, agentic AI
+                and data engineering &mdash; six tracks, each with a recommended order, Markdown guides and runnable
+                notebooks, published as a browsable site.</p>
+              <p class="project-tech">Python &middot; Jupyter &middot; Markdown &middot; ML &middot; Data Engineering</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-primary" href="https://ds-ml-reference.vercel.app" target="_blank"
+                  rel="noopener">Live Demo</a>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/DS-ML-Reference" target="_blank"
+                  rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AVL / BST Visualizer -->
+          <article class="project-card reveal" data-cat="web">
+            <div class="project-media">
+              <picture>
+                <source srcset="assets/img/avl.webp" type="image/webp">
+                <img src="assets/img/avl.jpg" width="900" height="560" loading="lazy" decoding="async"
+                  alt="AVL tree visualizer showing a balanced tree with live height statistics">
+              </picture>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">Live tree stats</span>
+                <span class="mono">Step-by-step rotations</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Web Visualizer</p>
+              <h3>AVL &amp; BST Visualizer</h3>
+              <p>Interactive AVL/BST explorer with animated insert, delete and rebalancing, all four traversals, and
+                live node-count, height and balance readouts.</p>
+              <p class="project-tech">JavaScript &middot; Data Structures &middot; SVG/Canvas &middot; Vercel</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-primary" href="https://avl-bst-web-visualizer.vercel.app/" target="_blank"
+                  rel="noopener">Live Demo</a>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/AVL-BST-Web-Visualizer"
+                  target="_blank" rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BST-program -->
+          <article class="project-card reveal" data-cat="systems">
+            <div class="project-media">
+              <div class="cover cover-bst" aria-hidden="true">
+                <span class="cover-tag mono">c++ / raylib</span>
+                <span class="cover-title">AVL<span class="cover-accent">.</span>exe</span>
+                <span class="cover-sub mono">rotations, animated</span>
+                <svg viewBox="0 0 220 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M110 18v18M110 36l-42 26M110 36l42 26M68 62v20M68 82l-26 20M68 82l26 20M152 62v20M152 82l-26 20M152 82l26 20" stroke="var(--border-strong)"/>
+                  <g fill="var(--surface)" stroke="var(--accent)">
+                    <circle cx="110" cy="16" r="9"/><circle cx="68" cy="62" r="9"/><circle cx="152" cy="62" r="9"/>
+                    <circle cx="42" cy="104" r="8"/><circle cx="94" cy="104" r="8"/><circle cx="126" cy="104" r="8"/><circle cx="178" cy="104" r="8"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">C++ &amp; Raylib</span>
+                <span class="mono">Self-balancing rotations</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; C++ / Raylib</p>
+              <h3>AVL Tree Visualizer &mdash; Desktop</h3>
+              <p>Native AVL visualiser in C++ and Raylib with smooth self-balancing rotation animations, step-by-step
+                inserts and deletes, tracer playbook and live node, height and balance statistics.</p>
+              <p class="project-tech">C++ &middot; Raylib &middot; Trees &middot; Animation &middot; OOP</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/BST-program" target="_blank"
+                  rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Board Games -->
+          <article class="project-card reveal" data-cat="systems">
+            <div class="project-media">
+              <div class="cover" aria-hidden="true">
+                <span class="cover-tag mono">cs213 / oop</span>
+                <span class="cover-title">13<span class="cover-accent">&times;</span>TTT</span>
+                <span class="cover-sub mono">one generic framework</span>
+                <span class="cover-grid"></span>
+                <div class="cover-ttt">
+                  <span>&times;</span><span>o</span><span>&times;</span><span>o</span>
+                  <span>o</span><span>&times;</span><span>o</span><span>&times;</span>
+                  <span>&times;</span><span>o</span><span>&times;</span><span>o</span>
+                </div>
+              </div>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">13 variations</span>
+                <span class="mono">Doxygen documented</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2025 &ndash; 2026 &middot; CS213 team project</p>
+              <h3>Board Games &mdash; 13 Variations</h3>
+              <p>Team project extending a provided generic OOP framework into 13 Tic-Tac-Toe variants, with Doxygen
+                documentation and optional AI players.</p>
+              <p class="project-tech">C++ &middot; OOP &middot; Doxygen &middot; AI players</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Board_Games-Assignment_3"
+                  target="_blank" rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Library Management System -->
+          <article class="project-card reveal" data-cat="systems">
+            <div class="project-media">
+              <div class="cover" aria-hidden="true">
+                <span class="cover-tag mono">java / console</span>
+                <span class="cover-title">LMS<span class="cover-accent">.</span>java</span>
+                <div class="cover-code" style="margin-top:8px">
+                  <div><span class="c-kw">class</span> <span class="c-fn">Library</span> {</div>
+                  <div>&nbsp;&nbsp;List&lt;Book&gt; shelf;</div>
+                  <div>&nbsp;&nbsp;<span class="c-kw">void</span> <span class="c-fn">lend</span>(User u) { ... }</div>
+                  <div>}</div>
+                </div>
+                <span class="cover-grid"></span>
+              </div>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">Java &middot; OOP</span>
+                <span class="mono">Crash-proof console UI</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Java OOP</p>
+              <h3>Library Management System</h3>
+              <p>Interactive library system in Java with a colourful console UI, dynamic in-memory storage,
+                object-oriented design and defensive exception handling for a crash-proof experience.</p>
+              <p class="project-tech">Java &middot; OOP &middot; CLI &middot; Exception handling</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Library-Management-System-Java"
+                  target="_blank" rel="noopener">Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Spa7a -->
+          <article class="project-card reveal" data-cat="web">
+            <div class="project-media">
+              <div class="cover" aria-hidden="true">
+                <span class="cover-tag mono">bilingual / rtl</span>
+                <span class="cover-title">SPA<span class="cover-accent">7</span>A</span>
+                <span class="cover-sub mono">دليل السباحة الشامل</span>
+                <span class="cover-grid"></span>
+              </div>
+              <div class="project-metric" aria-hidden="true">
+                <span class="mono">Arabic + English</span>
+                <span class="mono">Live site</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-meta mono">2026 &middot; Bilingual content site</p>
+              <h3>Spa7a &mdash; Swimming Guide</h3>
+              <p>A bilingual Arabic/English swimming guide built for Matareya Sports Club: drills, technique
+                breakdowns, planes of movement, energy systems and training levels &mdash; a complete coaching
+                reference for beginners through competitors.</p>
+              <p class="project-tech">HTML &middot; CSS &middot; JavaScript &middot; RTL &middot; Bilingual UX</p>
+              <div class="project-links">
+                <a class="btn btn-sm btn-primary" href="https://spa7a.vercel.app" target="_blank" rel="noopener">Live
+                  Demo</a>
+                <span class="private-note mono">Private repo</span>
               </div>
             </div>
           </article>
 
           <!-- ATHATHI -->
           <article class="project-card reveal" data-cat="ai">
-            <!-- TODO(images): owner to supply ATHATHI product screenshots -->
             <div class="project-media">
               <div class="media-placeholder" role="img" aria-label="Screenshots coming soon for ATHATHI">
                 <span class="media-placeholder-icon" aria-hidden="true">
@@ -561,9 +873,9 @@
 
           <!-- Sales & BI Excel -->
           <article class="project-card reveal" data-cat="powerbi">
-            <!-- TODO(images): owner to supply Excel dashboard screenshots -->
             <div class="project-media">
-              <div class="media-placeholder" role="img" aria-label="Screenshots coming soon for the Sales and BI Excel project">
+              <div class="media-placeholder" role="img"
+                aria-label="Screenshots coming soon for the Sales and BI Excel project">
                 <span class="media-placeholder-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
                     <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
@@ -580,8 +892,7 @@
               <p class="project-meta mono">2026 &middot; Data Analysis</p>
               <h3>Sales &amp; BI &ndash; Excel Analytics Project</h3>
               <p>Full BI pipeline on real-world retail data: cleaning, segmentation, pivot modelling, and KPI
-                dashboards
-                &mdash; reduced manual reporting by ~60%.</p>
+                dashboards &mdash; reduced manual reporting by ~60%.</p>
               <p class="project-tech">Excel (Advanced) &middot; Power BI</p>
               <div class="project-links">
                 <a class="btn btn-sm btn-ghost"
@@ -591,117 +902,26 @@
             </div>
           </article>
 
-          <!-- DS-ML-Reference -->
-          <article class="project-card reveal" data-cat="python ai">
-            <!-- TODO(images): reference repo has no product screenshot; card uses a typographic cover -->
-            <div class="project-media">
-              <div class="cover cover-dsml" aria-hidden="true">
-                <span class="cover-tag mono">reference / 06 tracks</span>
-                <span class="cover-title">DS<span class="cover-accent">·</span>ML</span>
-                <span class="cover-sub mono">linear algebra → agentic AI</span>
-                <span class="cover-grid"></span>
-              </div>
-              <div class="project-metric" aria-hidden="true">
-                <span class="mono">3★ on GitHub</span>
-                <span class="mono">6 learning tracks</span>
-              </div>
-            </div>
+          <!-- Private builds -->
+          <article class="project-card project-card--note project-card--private reveal" data-cat="private">
             <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Open-source reference</p>
-              <h3>DS-ML-Reference</h3>
-              <p>Structured, example-driven reference for data analysis, machine learning, deep learning, agentic AI
-                and data engineering &mdash; six tracks, each with a recommended order, Markdown guides and runnable
-                notebooks.</p>
-              <p class="project-tech">Python &middot; Jupyter &middot; Markdown &middot; ML &middot; Data Engineering</p>
+              <p class="project-meta mono">private / in the workshop</p>
+              <h3>Also building &mdash; private &amp; in progress</h3>
+              <ul>
+                <li><strong>DEPI Graduation Project</strong> &mdash; TypeScript capstone for the AI &amp; Data Science
+                  track, actively in development.</li>
+                <li><strong>kova-fashion-store</strong> &mdash; FastAPI storefront and admin dashboard behind the KOVA
+                  client build.</li>
+                <li><strong>Pay-link</strong> &mdash; Python payment-link utility (private).</li>
+                <li><strong>Hospital ER Simulation</strong> &mdash; Java simulation of queues, priorities and patient
+                  flow.</li>
+                <li><strong>Data-compression Tasks</strong> &mdash; Python implementations and write-ups of compression
+                  algorithms.</li>
+                <li><strong>ClassMission</strong> &mdash; web app connecting school admins and teachers to assign and
+                  track tasks.</li>
+              </ul>
+              <p>Kept private for clients or coursework. Happy to walk through the architecture on request.</p>
               <div class="project-links">
-                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/DS-ML-Reference" target="_blank"
-                  rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- CYBER_ARENA.SYS -->
-          <article class="project-card reveal" data-cat="web">
-            <div class="project-media">
-              <picture>
-                <source srcset="assets/img/cyber-arena.webp" type="image/webp">
-                <img src="assets/img/cyber-arena.jpg" width="900" height="560" loading="lazy" decoding="async"
-                  alt="Cyber Arena login screen with neon sci-fi styling">
-              </picture>
-              <div class="project-metric" aria-hidden="true">
-                <span class="mono">Real-time multiplayer</span>
-                <span class="mono">JWT + Socket.io</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Full-stack Web App</p>
-              <h3>CYBER_ARENA.SYS <span class="badge badge-soft">repo: Mojo</span></h3>
-              <p>Full-stack real-time board-games suite with JWT accounts, Socket.io matchmaking, friends lobby,
-                persistent leaderboards (Prisma + SQLite) and a cyberpunk UI.</p>
-              <p class="project-tech">React &middot; TypeScript &middot; Node.js &middot; Socket.io &middot; Prisma</p>
-              <div class="project-links">
-                <a class="btn btn-sm btn-primary" href="https://mojo-three-teal.vercel.app/" target="_blank"
-                  rel="noopener">Live Demo</a>
-                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Mojo" target="_blank"
-                  rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- AVL / BST Visualizer -->
-          <article class="project-card reveal" data-cat="web">
-            <div class="project-media">
-              <picture>
-                <source srcset="assets/img/avl.webp" type="image/webp">
-                <img src="assets/img/avl.jpg" width="900" height="560" loading="lazy" decoding="async"
-                  alt="AVL tree visualizer showing a balanced tree with live height statistics">
-              </picture>
-              <div class="project-metric" aria-hidden="true">
-                <span class="mono">Live tree stats</span>
-                <span class="mono">Step-by-step rotations</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Web Visualizer</p>
-              <h3>AVL &amp; BST Visualizer</h3>
-              <p>Interactive AVL/BST explorer with animated insert, delete and rebalancing, all four traversals, and
-                live node-count, height and balance readouts.</p>
-              <p class="project-tech">JavaScript &middot; Data Structures &middot; SVG/Canvas &middot; Vercel</p>
-              <div class="project-links">
-                <a class="btn btn-sm btn-primary" href="https://avl-bst-web-visualizer.vercel.app/" target="_blank"
-                  rel="noopener">Live Demo</a>
-                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/AVL-BST-Web-Visualizer"
-                  target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- KOVA (private client work) -->
-          <article class="project-card project-card--private reveal" data-cat="web">
-            <!-- TODO(images): KOVA is a client project — owner will supply screenshots before this card ships images -->
-            <div class="project-media">
-              <div class="media-placeholder" role="img" aria-label="Screenshots coming soon for the KOVA store project">
-                <span class="media-placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M4 7h16l-1.5 12H5.5L4 7z" />
-                    <path d="M9 7a3 3 0 0 1 6 0" />
-                  </svg>
-                </span>
-                <span>Screenshots coming soon</span>
-              </div>
-              <div class="project-metric" aria-hidden="true">
-                <span class="mono">Freelance / client</span>
-                <span class="mono">Arabic-first (RTL)</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Client Storefront</p>
-              <h3>KOVA Store</h3>
-              <p>Freelance e-commerce build for a Cairo knitwear label &mdash; Arabic-first (RTL) storefront with
-                bilingual Arabic/English navigation and a checkout-first landing page.</p>
-              <p class="project-tech">Front-end &middot; E-commerce &middot; RTL Layout</p>
-              <div class="project-links">
-                <span class="private-note mono">Private project, details on request</span>
                 <a class="btn btn-sm btn-ghost" href="mailto:youssefibrahimelisely@gmail.com">Ask me</a>
               </div>
             </div>
@@ -805,24 +1025,23 @@
 
         <ul class="tools-grid">
           <li class="tool-item reveal">
-            <span class="tool-icon"><img class="tool-icon-img" data-name="Python"
-                src="assets/icons/python.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Python" src="assets/icons/python.svg" alt=""
+                width="36" height="36" loading="lazy"></span>
             <span class="tool-name">Python</span>
           </li>
           <li class="tool-item reveal">
-            <span class="tool-icon"><img class="tool-icon-img" data-name="Django"
-                src="assets/icons/django.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Django" src="assets/icons/django.svg" alt=""
+                width="36" height="36" loading="lazy"></span>
             <span class="tool-name">Django</span>
           </li>
           <li class="tool-item reveal">
-            <span class="tool-icon"><img class="tool-icon-img" data-name="Jupyter"
-                src="assets/icons/jupyter.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Jupyter" src="assets/icons/jupyter.svg" alt=""
+                width="36" height="36" loading="lazy"></span>
             <span class="tool-name">Jupyter</span>
           </li>
           <li class="tool-item reveal">
             <span class="tool-icon"><img class="tool-icon-img" data-name="Scikit-learn"
-                src="assets/icons/scikitlearn.svg" alt="" width="36" height="36"
-                loading="lazy"></span>
+                src="assets/icons/scikitlearn.svg" alt="" width="36" height="36" loading="lazy"></span>
             <span class="tool-name">Scikit-learn</span>
           </li>
           <li class="tool-item reveal">
@@ -860,23 +1079,23 @@
             <span class="tool-name">SQL</span>
           </li>
           <li class="tool-item reveal">
-            <span class="tool-icon"><img class="tool-icon-img" data-name="Git"
-                src="assets/icons/git.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Git" src="assets/icons/git.svg" alt=""
+                width="36" height="36" loading="lazy"></span>
             <span class="tool-name">Git</span>
           </li>
           <li class="tool-item reveal">
-            <span class="tool-icon"><img class="tool-icon-img" data-name="Docker"
-                src="assets/icons/docker.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Docker" src="assets/icons/docker.svg" alt=""
+                width="36" height="36" loading="lazy"></span>
             <span class="tool-name">Docker</span>
           </li>
           <li class="tool-item reveal">
-            <span class="tool-icon"><img class="tool-icon-img" data-name="Qt" src="assets/icons/qt.svg"
-                alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Qt" src="assets/icons/qt.svg" alt=""
+                width="36" height="36" loading="lazy"></span>
             <span class="tool-name">Qt</span>
           </li>
           <li class="tool-item reveal">
-            <span class="tool-icon"><img class="tool-icon-img" data-name="Figma"
-                src="assets/icons/figma.svg" alt="" width="36" height="36" loading="lazy"></span>
+            <span class="tool-icon"><img class="tool-icon-img" data-name="Figma" src="assets/icons/figma.svg" alt=""
+                width="36" height="36" loading="lazy"></span>
             <span class="tool-name">Figma</span>
           </li>
           <li class="tool-item reveal">
@@ -932,7 +1151,8 @@
         <div class="cert-grid">
           <article class="cert-card reveal">
             <button type="button" class="cert-thumb" data-lightbox="assets/img/cert-genai.webp"
-              data-caption="Certificate of Attendance – Generative AI, CIB Summer Internship" aria-label="Open the CIB Generative AI certificate larger">
+              data-caption="Certificate of Attendance – Generative AI, CIB Summer Internship"
+              aria-label="Open the CIB Generative AI certificate larger">
               <picture>
                 <source srcset="assets/img/cert-genai.webp" type="image/webp">
                 <img src="assets/img/cert-genai.jpg" width="1400" height="990" loading="lazy" decoding="async"
@@ -960,7 +1180,8 @@
 
           <article class="cert-card reveal">
             <button type="button" class="cert-thumb" data-lightbox="assets/img/cert-hackathon.webp"
-              data-caption="Certificate of Appreciation – Star Hackathon, 2nd Place" aria-label="Open the Star Hackathon certificate larger">
+              data-caption="Certificate of Appreciation – Star Hackathon, 2nd Place"
+              aria-label="Open the Star Hackathon certificate larger">
               <picture>
                 <source srcset="assets/img/cert-hackathon.webp" type="image/webp">
                 <img src="assets/img/cert-hackathon.jpg" width="1400" height="990" loading="lazy" decoding="async"
@@ -972,13 +1193,15 @@
             <p class="project-meta mono">Tech Section Heads &middot; 2026</p>
             <p>Certificate of Appreciation for valuable participation and creative contribution to the Star Hackathon,
               awarded for the ATHATHI project.</p>
-            <a class="cert-link" href="https://drive.google.com/file/d/1Bi9aVKtR_96n1kED7hbV67a1VQJkPo_s/view?usp=drive_link"
+            <a class="cert-link"
+              href="https://drive.google.com/file/d/1Bi9aVKtR_96n1kED7hbV67a1VQJkPo_s/view?usp=drive_link"
               target="_blank" rel="noopener">View Certificate &rarr;</a>
           </article>
 
           <article class="cert-card reveal">
             <button type="button" class="cert-thumb" data-lightbox="assets/img/cert-nti.webp"
-              data-caption="Certificate of Excellence – Web Designer, ITIDA & NTI" aria-label="Open the NTI web development certificate larger">
+              data-caption="Certificate of Excellence – Web Designer, ITIDA & NTI"
+              aria-label="Open the NTI web development certificate larger">
               <picture>
                 <source srcset="assets/img/cert-nti.webp" type="image/webp">
                 <img src="assets/img/cert-nti.jpg" width="1400" height="990" loading="lazy" decoding="async"
@@ -996,7 +1219,8 @@
 
           <article class="cert-card reveal">
             <button type="button" class="cert-thumb" data-lightbox="assets/img/cert-cyber.webp"
-              data-caption="Cybersecurity Academy Certificate – Ministry of Communications & IT" aria-label="Open the cybersecurity certificate larger">
+              data-caption="Cybersecurity Academy Certificate – Ministry of Communications & IT"
+              aria-label="Open the cybersecurity certificate larger">
               <picture>
                 <source srcset="assets/img/cert-cyber.webp" type="image/webp">
                 <img src="assets/img/cert-cyber.jpg" width="1400" height="990" loading="lazy" decoding="async"
@@ -1054,13 +1278,19 @@
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
             aria-hidden="true">
             <path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5z" />
-            <path d="M8.5 8.8c.3-.6 1.2-.4 1.4.2l.5 1.4-.8 1c.7 1.3 1.6 2.1 2.9 2.7l1-.8 1.5.5c.6.2.8 1 .2 1.4-1.5 1-3.3.4-5-1.3-1.6-1.6-2.2-3.5-1.7-5.1z" />
+            <path
+              d="M8.5 8.8c.3-.6 1.2-.4 1.4.2l.5 1.4-.8 1c.7 1.3 1.6 2.1 2.9 2.7l1-.8 1.5.5c.6.2.8 1 .2 1.4-1.5 1-3.3.4-5-1.3-1.6-1.6-2.2-3.5-1.7-5.1z" />
           </svg>
           WhatsApp
         </a>
-        <span class="btn btn-outline btn-disabled" aria-disabled="true" title="CV upload pending — request it by email">
-          CV <span class="btn-note">soon</span>
-        </span>
+        <a class="btn btn-outline" href="cv.html">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5M9 13h6M9 17h4" />
+          </svg>
+          CV
+        </a>
       </div>
 
       <div class="contact-grid">
@@ -1085,7 +1315,10 @@
         <a href="https://www.datacamp.com/portfolio/youssefelgammed" target="_blank" rel="noopener">DataCamp</a>
         <a href="https://codeforces.com/profile/Youssef2024" target="_blank" rel="noopener">Codeforces</a>
       </div>
-      <p class="footer-note">&copy; 2026 Youssef Ibrahim Mohamed. Built with HTML, CSS &amp; JS.</p>
+      <p class="footer-note">
+        <span>&copy; 2026 Youssef Ibrahim Mohamed. Built with HTML, CSS &amp; JS.</span>
+        <a href="design.html">Design system</a>
+      </p>
     </div>
   </footer>
 
@@ -1110,10 +1343,12 @@
   <!-- Lightbox -->
   <dialog class="lightbox" id="lightbox" aria-label="Certificate preview">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
-    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous certificate">&#8249;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev"
+      aria-label="Previous certificate">&#8249;</button>
     <img id="lightboxImg" src="assets/img/cert-genai.webp" alt="">
     <p id="lightboxCaption" class="lightbox-caption mono"></p>
-    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next certificate">&#8250;</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext"
+      aria-label="Next certificate">&#8250;</button>
   </dialog>
 
   <script src="script.js" defer></script>

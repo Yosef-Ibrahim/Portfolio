@@ -1,0 +1,224 @@
+/* =========================================================
+   CV — document styles. Screen preview + A4 print.
+   ========================================================= */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('assets/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+:root {
+  --paper: #FBFAF5;
+  --ink: #1B211D;
+  --ink-2: #47514A;
+  --ink-3: #6C766E;
+  --rule: #DCD8CA;
+  --accent: #1E6B58;
+  --accent-2: #8A5518;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #E8E5DA;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding: 28px 16px 60px;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul { list-style: none; }
+
+.cv-toolbar {
+  width: min(210mm, 100%);
+  margin: 0 auto 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cv-toolbar p { font-size: 0.78rem; color: #545E56; }
+.cv-actions { display: flex; gap: 8px; }
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #B9B4A4;
+  background: #FBFAF5;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cv-btn:hover { border-color: var(--accent); color: var(--accent); }
+.cv-btn-primary { background: var(--accent); border-color: var(--accent); color: #F7F6EF; }
+.cv-btn-primary:hover { background: #175544; color: #fff; }
+
+.cv-page {
+  width: min(210mm, 100%);
+  margin-inline: auto;
+  background: var(--paper);
+  padding: 16mm 15mm 14mm;
+  box-shadow: 0 30px 70px -40px rgba(20, 35, 25, 0.5);
+  border-radius: 4px;
+}
+
+/* Header */
+.cv-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: start;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.cv-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.cv-name {
+  font-size: 2.15rem;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.cv-role { font-size: 0.95rem; color: var(--ink-2); margin-top: 6px; }
+.cv-contact {
+  display: grid;
+  gap: 3px;
+  text-align: right;
+  font-size: 0.76rem;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+}
+.cv-contact a { color: var(--ink-2); }
+.cv-contact a:hover { color: var(--accent); }
+
+/* Body grid */
+.cv-body {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 12mm;
+  padding-top: 12px;
+}
+.cv-main > section + section,
+.cv-side > section + section { margin-top: 14px; }
+
+.cv-section-title {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 9px;
+}
+
+.cv-summary { font-size: 0.85rem; color: var(--ink-2); }
+
+/* Experience */
+.cv-job + .cv-job { margin-top: 11px; padding-top: 10px; border-top: 1px dashed var(--rule); }
+.cv-job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.cv-job-title { font-size: 0.92rem; font-weight: 650; letter-spacing: -0.01em; }
+.cv-job-date { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-3); white-space: nowrap; }
+.cv-job-org { font-size: 0.78rem; color: var(--accent-2); margin-bottom: 4px; }
+.cv-job ul { display: grid; gap: 2px; }
+.cv-job li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+.cv-job li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 4px;
+  height: 4px;
+  background: var(--rule);
+  border-radius: 1px;
+}
+
+.cv-projects { display: grid; gap: 8px; }
+.cv-project-name { font-size: 0.8rem; font-weight: 650; }
+.cv-project-name span { color: var(--ink-3); font-weight: 400; font-family: var(--font-mono); font-size: 0.66rem; }
+.cv-project p { font-size: 0.76rem; color: var(--ink-2); }
+
+/* Sidebar */
+.cv-skill-group + .cv-skill-group { margin-top: 8px; }
+.cv-skill-label {
+  font-size: 0.68rem;
+  font-weight: 650;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.cv-skill-list { font-size: 0.75rem; color: var(--ink-2); }
+
+.cv-list { display: grid; gap: 5px; }
+.cv-list li { font-size: 0.75rem; color: var(--ink-2); }
+.cv-list strong { display: block; color: var(--ink); font-weight: 600; font-size: 0.78rem; }
+.cv-list .cv-meta { font-family: var(--font-mono); font-size: 0.63rem; color: var(--ink-3); }
+
+.cv-foot {
+  margin-top: 14px;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink-3);
+}
+
+/* Print: exact A4, no chrome */
+@page { size: A4; margin: 12mm 12mm; }
+
+@media print {
+  body { background: #fff; padding: 0; font-size: 10.2pt; }
+  .cv-toolbar { display: none; }
+  .cv-page {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+    background: #fff;
+  }
+  .cv-head { border-bottom-width: 1.5pt; }
+  .cv-job, .cv-project, .cv-list li { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  .cv-section-title { color: #1E6B58; }
+}
+
+@media (max-width: 760px) {
+  .cv-body { grid-template-columns: 1fr; gap: 18px; }
+  .cv-head { grid-template-columns: 1fr; }
+  .cv-contact { text-align: left; }
+  .cv-name { font-size: 1.85rem; }
+}
