@@ -456,8 +456,8 @@
         <div class="section-head reveal">
           <p class="section-kicker mono">04 / projects</p>
           <h2 class="section-title">Projects</h2>
-          <p class="section-lead">Dashboards, tools and code &mdash; each one shipped with a measurable result, a live
-            demo where it exists, or a repo you can read.</p>
+          <p class="section-lead">A short brief on every card &mdash; open <strong>More</strong> for the full story
+            and screenshots, or jump straight to the live demo.</p>
         </div>
 
         <div class="filter-bar reveal" role="group" aria-label="Filter projects by type">
@@ -466,7 +466,7 @@
           <button type="button" class="chip" data-filter="web" aria-pressed="false">Web</button>
           <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
           <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI</button>
-          <button type="button" class="chip" data-filter="systems" aria-pressed="false">C++ / Java</button>
+          <button type="button" class="chip" data-filter="systems" aria-pressed="false">C++</button>
           <button type="button" class="chip" data-filter="database" aria-pressed="false">Database</button>
           <button type="button" class="chip" data-filter="private" aria-pressed="false">Private</button>
         </div>
@@ -484,24 +484,36 @@
               </picture>
               <div class="project-metric" aria-hidden="true">
                 <span class="mono">8&#9733; &middot; 4 forks</span>
-                <span class="mono">algorithms &middot; DS &middot; compression</span>
+                <span class="mono">multilingual &middot; open source</span>
               </div>
             </div>
             <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Learning platform &middot; updated Nov 2026</p>
+              <p class="project-meta mono">2026 &middot; Open-source platform &middot; updated Nov 2026</p>
               <h3>FCAI Visualizer <span class="badge">8&#9733;</span></h3>
-              <p>Free, interactive platform for algorithms, data structures and data compression: step-by-step
-                visualisers, code walkthroughs in JavaScript, Python and C++, and built-in practice questions &mdash;
-                with an open feedback loop for students and instructors.</p>
-              <p class="project-tech">JavaScript &middot; Python &middot; C++ &middot; Data Structures &middot; AGPL-3.0
-              </p>
+              <p class="project-blurb">Multilingual, open-source platform that teaches algorithms and data structures
+                through step-by-step visualisations &mdash; sorting, trees, graphs and compression, with automated
+                tests and CI.</p>
+              <p class="project-tech">React 19 &middot; Vite &middot; Tailwind &middot; Canvas &middot; AGPL-3.0</p>
               <div class="project-links">
-                <a class="btn btn-sm btn-primary" href="https://fcai-visualizer-ten.vercel.app/" target="_blank"
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
+                <a class="btn btn-sm btn-outline" href="https://fcai-visualizer-ten.vercel.app/" target="_blank"
                   rel="noopener">Live Demo</a>
                 <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/FCAI-Visualizer" target="_blank"
                   rel="noopener">Repo</a>
               </div>
             </div>
+            <template class="project-detail">
+              <p class="pm-lead">Built so a student can watch an operation happen instead of imagining it. The platform
+                covers sorting and searching, trees (BST, AVL, Red-Black, B-Trees), graph algorithms (BFS, DFS,
+                Dijkstra, Prim, Kruskal) and data compression &mdash; available in Arabic, English, Japanese and
+                Chinese.</p>
+              <ul class="pm-points">
+                <li>Layered architecture: domain, use cases, infrastructure and presentation.</li>
+                <li>Vitest, ESLint and GitHub Actions keep the visualisers honest; deployed on Vercel.</li>
+                <li>Open-sourced under AGPL-3.0 with public feedback and issue templates for students and instructors.
+                </li>
+              </ul>
+            </template>
           </article>
 
           <!-- Netflix Enterprise BI -->
@@ -520,16 +532,27 @@
             <div class="project-body">
               <p class="project-meta mono">2026 &middot; Power BI Portfolio</p>
               <h3>Netflix Enterprise BI Dashboard</h3>
-              <p>Enterprise BI solution on 15M+ audience votes with a Star Schema backend &mdash; surfaced $377B
-                modelled profit, 2.22x Global ROI, and an optimal runtime cluster (93.31 min avg.).</p>
-              <p class="project-tech">Power BI &middot; DAX &middot; Star Schema &middot; Executive UX Design</p>
+              <p class="project-blurb">Enterprise BI solution on 15M+ audience votes with a Star Schema backend,
+                surfacing $377B modelled profit, 2.22x Global ROI and an optimal runtime cluster.</p>
+              <p class="project-tech">Power BI &middot; DAX &middot; Star Schema &middot; Executive UX</p>
               <div class="project-links">
-                <a class="btn btn-sm btn-primary" href="https://yosef-ibrahim.github.io/Netflix-data-set-movie-/"
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
+                <a class="btn btn-sm btn-outline" href="https://yosef-ibrahim.github.io/Netflix-data-set-movie-/"
                   target="_blank" rel="noopener">Live Demo</a>
                 <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Netflix-data-set-movie-"
                   target="_blank" rel="noopener">Repo</a>
               </div>
             </div>
+            <template class="project-detail">
+              <p class="pm-lead">An executive-facing Power BI piece built around one question: where does a longer
+                runtime stop paying for itself? The model joins audience votes, titles and runtime into a star schema,
+                then tests modelled profit and ROI against runtime clusters.</p>
+              <ul class="pm-points">
+                <li>15M+ audience votes modelled end to end.</li>
+                <li>$377B modelled profit and a 2.22x global ROI, exposed through DAX measures.</li>
+                <li>Optimal runtime cluster identified at a 93.31-minute average.</li>
+              </ul>
+            </template>
           </article>
 
           <!-- Star Union Workshops -->
@@ -548,16 +571,25 @@
             <div class="project-body">
               <p class="project-meta mono">2026 &middot; Power BI Dashboard</p>
               <h3>Star Union Workshops Analysis</h3>
-              <p>Multi-angle Power BI analysis of Star Union's workshop registrations &mdash; 393 total registrations
-                across 24 universities and 23 faculties. Breaks down turnout by faculty, university, academic year, and
-                membership status, and tracks daily registration trends (peaking at 115 signups/day) to surface which
-                workshops and audiences drive engagement.</p>
+              <p class="project-blurb">Multi-angle analysis of 393 workshop registrations across 24 universities and
+                23 faculties, tracking turnout and daily registration trends to show what actually drives engagement.</p>
               <p class="project-tech">Power BI &middot; DAX &middot; Data Analysis</p>
               <div class="project-links">
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
                 <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/StarUnion-workshops-analysis.git"
                   target="_blank" rel="noopener">Repo</a>
               </div>
             </div>
+            <template class="project-detail">
+              <p class="pm-lead">Star Union needed to know which workshops and audiences were worth repeating. The
+                dashboard breaks 393 registrations down by faculty, university, academic year and membership status,
+                then layers a daily registration trend on top.</p>
+              <ul class="pm-points">
+                <li>393 registrations across 24 universities and 23 faculties.</li>
+                <li>Daily trend tracking, peaking at 115 signups in a single day.</li>
+                <li>Used by leadership to decide scheduling and promotion for the next cycle.</li>
+              </ul>
+            </template>
           </article>
 
           <!-- CYBER_ARENA.SYS -->
@@ -576,26 +608,34 @@
             <div class="project-body">
               <p class="project-meta mono">2026 &middot; Full-stack Web App</p>
               <h3>CYBER_ARENA.SYS <span class="badge badge-soft">repo: Mojo</span></h3>
-              <p>Full-stack real-time board-games suite with JWT accounts, Socket.io matchmaking, friends lobby,
-                persistent leaderboards (Prisma + SQLite) and a cyberpunk UI.</p>
+              <p class="project-blurb">Full-stack real-time board-games suite with JWT accounts, Socket.io matchmaking,
+                a friends lobby, persistent leaderboards and a cyberpunk UI.</p>
               <p class="project-tech">React &middot; TypeScript &middot; Node.js &middot; Socket.io &middot; Prisma</p>
               <div class="project-links">
-                <a class="btn btn-sm btn-primary" href="https://mojo-three-teal.vercel.app/" target="_blank"
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
+                <a class="btn btn-sm btn-outline" href="https://mojo-three-teal.vercel.app/" target="_blank"
                   rel="noopener">Live Demo</a>
                 <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Mojo" target="_blank"
                   rel="noopener">Repo</a>
               </div>
             </div>
+            <template class="project-detail">
+              <p class="pm-lead">The CS213 board-games collection, rebuilt as a live web arena: accounts, private rooms
+                and matchmaking in real time, wrapped in a synthwave interface with custom avatars and procedural
+                audio.</p>
+              <ul class="pm-points">
+                <li>JWT authentication with bcrypt hashing and a custom avatar module.</li>
+                <li>Socket.io powers room invites, live board sync, turn gating and disconnect forfeits.</li>
+                <li>Persistent XP, levels and a global leaderboard on Prisma + SQLite.</li>
+              </ul>
+            </template>
           </article>
 
           <!-- EcoScan -->
           <article class="project-card reveal" data-cat="web">
             <div class="project-media">
-              <picture>
-                <source srcset="assets/ecoscan-1.jpg" type="image/jpeg">
-                <img src="assets/ecoscan-1.jpg" width="520" height="700" loading="lazy" decoding="async"
-                  alt="EcoScan mobile app concept with carbon footprint score and eco rewards">
-              </picture>
+              <img src="assets/ecoscan-1.jpg" width="520" height="700" loading="lazy" decoding="async"
+                alt="EcoScan mobile app concept with carbon footprint score and eco rewards">
               <div class="project-metric" aria-hidden="true">
                 <span class="mono">mobile-first concept</span>
                 <span class="mono">carbon + rewards</span>
@@ -604,15 +644,27 @@
             <div class="project-body">
               <p class="project-meta mono">2026 &middot; Mobile UI concept</p>
               <h3>EcoScan</h3>
-              <p>A carbon-footprint scanner concept: photograph a product or receipt, see its footprint, and get
-                greener alternatives in real time &mdash; wrapped in streaks, eco-coins and tiered impact rewards.
-                Built as a mobile-first design and front-end study.</p>
+              <p class="project-blurb">A carbon-footprint scanner concept: photograph a product or receipt, see its
+                footprint, get greener alternatives, and keep going with streaks and eco-coin rewards.</p>
               <p class="project-tech">Mobile UI &middot; Design System &middot; Sustainability</p>
               <div class="project-links">
-                <span class="private-note mono">Prototype &mdash; in progress</span>
-                <a class="btn btn-sm btn-ghost" href="mailto:youssefibrahimelisely@gmail.com">Ask me</a>
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
+                <span class="private-note mono">Prototype</span>
               </div>
             </div>
+            <template class="project-detail">
+              <p class="pm-lead">A mobile-first design and front-end study that makes sustainable choices feel like a
+                game rather than a lecture. The loop is scan, understand, swap &mdash; then come back tomorrow.</p>
+              <ul class="pm-points">
+                <li>Scan a product or receipt and surface an estimated carbon footprint.</li>
+                <li>Tiered impact levels (&ldquo;Eco Aware&rdquo;), a 30-day streak and eco-coin balance.</li>
+                <li>Built as a reusable mobile design system with dark, plant-forward styling.</li>
+              </ul>
+              <div class="pm-gallery">
+                <img src="assets/ecoscan-2.jpg" width="520" height="700" loading="lazy" decoding="async"
+                  alt="Second EcoScan screen showing product scanning and greener alternatives">
+              </div>
+            </template>
           </article>
 
           <!-- KOVA -->
@@ -628,15 +680,27 @@
             <div class="project-body">
               <p class="project-meta mono">2026 &middot; Client storefront &middot; renewed Nov 2026</p>
               <h3>KOVA Store</h3>
-              <p>Freelance e-commerce build for a Cairo knitwear label: Arabic-first RTL storefront, bilingual
-                Arabic/English navigation and a checkout-first landing page &mdash; now paired with a FastAPI storefront
-                and admin dashboard in the private repo.</p>
-              <p class="project-tech">FastAPI &middot; Arabic RTL &middot; E-commerce &middot; Admin dashboard</p>
+              <p class="project-blurb">Arabic-first RTL storefront for a Cairo knitwear label, now paired with a
+                FastAPI storefront and admin dashboard in the private repo.</p>
+              <p class="project-tech">FastAPI &middot; Arabic RTL &middot; E-commerce &middot; Admin</p>
               <div class="project-links">
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
                 <span class="private-note mono">Private client project</span>
-                <a class="btn btn-sm btn-ghost" href="mailto:youssefibrahimelisely@gmail.com">Ask me</a>
               </div>
             </div>
+            <template class="project-detail">
+              <p class="pm-lead">Freelance build for a Cairo knitwear label: a storefront that feels like the brand,
+                works right-to-left by default, and gives the owner a real admin surface instead of a spreadsheet.</p>
+              <ul class="pm-points">
+                <li>Arabic-first RTL layout with bilingual Arabic/English navigation.</li>
+                <li>Checkout-first landing page and a custom design flow.</li>
+                <li>FastAPI storefront and admin dashboard in the private repository.</li>
+              </ul>
+              <div class="pm-gallery">
+                <img src="assets/img/kova-brand.png" width="1440" height="900" loading="lazy" decoding="async"
+                  alt="KOVA brand landing page in cream with Arabic headline">
+              </div>
+            </template>
           </article>
 
           <!-- DS-ML-Reference -->
@@ -656,78 +720,26 @@
             <div class="project-body">
               <p class="project-meta mono">2026 &middot; Open-source reference</p>
               <h3>DS-ML-Reference</h3>
-              <p>Structured, example-driven reference for data analysis, machine learning, deep learning, agentic AI
-                and data engineering &mdash; six tracks, each with a recommended order, Markdown guides and runnable
-                notebooks, published as a browsable site.</p>
-              <p class="project-tech">Python &middot; Jupyter &middot; Markdown &middot; ML &middot; Data Engineering</p>
+              <p class="project-blurb">Six-track, example-driven reference for data analysis, machine learning, deep
+                learning, agentic AI and data engineering &mdash; readable online or run as notebooks.</p>
+              <p class="project-tech">Python &middot; Jupyter &middot; ML &middot; Data Engineering</p>
               <div class="project-links">
-                <a class="btn btn-sm btn-primary" href="https://ds-ml-reference.vercel.app" target="_blank"
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
+                <a class="btn btn-sm btn-outline" href="https://ds-ml-reference.vercel.app" target="_blank"
                   rel="noopener">Live Demo</a>
                 <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/DS-ML-Reference" target="_blank"
                   rel="noopener">Repo</a>
               </div>
             </div>
-          </article>
-
-          <!-- AVL / BST Visualizer -->
-          <article class="project-card reveal" data-cat="web">
-            <div class="project-media">
-              <picture>
-                <source srcset="assets/img/avl.webp" type="image/webp">
-                <img src="assets/img/avl.jpg" width="900" height="560" loading="lazy" decoding="async"
-                  alt="AVL tree visualizer showing a balanced tree with live height statistics">
-              </picture>
-              <div class="project-metric" aria-hidden="true">
-                <span class="mono">Live tree stats</span>
-                <span class="mono">Step-by-step rotations</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Web Visualizer</p>
-              <h3>AVL &amp; BST Visualizer</h3>
-              <p>Interactive AVL/BST explorer with animated insert, delete and rebalancing, all four traversals, and
-                live node-count, height and balance readouts.</p>
-              <p class="project-tech">JavaScript &middot; Data Structures &middot; SVG/Canvas &middot; Vercel</p>
-              <div class="project-links">
-                <a class="btn btn-sm btn-primary" href="https://avl-bst-web-visualizer.vercel.app/" target="_blank"
-                  rel="noopener">Live Demo</a>
-                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/AVL-BST-Web-Visualizer"
-                  target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- BST-program -->
-          <article class="project-card reveal" data-cat="systems">
-            <div class="project-media">
-              <div class="cover cover-bst" aria-hidden="true">
-                <span class="cover-tag mono">c++ / raylib</span>
-                <span class="cover-title">AVL<span class="cover-accent">.</span>exe</span>
-                <span class="cover-sub mono">rotations, animated</span>
-                <svg viewBox="0 0 220 120" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M110 18v18M110 36l-42 26M110 36l42 26M68 62v20M68 82l-26 20M68 82l26 20M152 62v20M152 82l-26 20M152 82l26 20" stroke="var(--border-strong)"/>
-                  <g fill="var(--surface)" stroke="var(--accent)">
-                    <circle cx="110" cy="16" r="9"/><circle cx="68" cy="62" r="9"/><circle cx="152" cy="62" r="9"/>
-                    <circle cx="42" cy="104" r="8"/><circle cx="94" cy="104" r="8"/><circle cx="126" cy="104" r="8"/><circle cx="178" cy="104" r="8"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="project-metric" aria-hidden="true">
-                <span class="mono">C++ &amp; Raylib</span>
-                <span class="mono">Self-balancing rotations</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <p class="project-meta mono">2026 &middot; C++ / Raylib</p>
-              <h3>AVL Tree Visualizer &mdash; Desktop</h3>
-              <p>Native AVL visualiser in C++ and Raylib with smooth self-balancing rotation animations, step-by-step
-                inserts and deletes, tracer playbook and live node, height and balance statistics.</p>
-              <p class="project-tech">C++ &middot; Raylib &middot; Trees &middot; Animation &middot; OOP</p>
-              <div class="project-links">
-                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/BST-program" target="_blank"
-                  rel="noopener">Repo</a>
-              </div>
-            </div>
+            <template class="project-detail">
+              <p class="pm-lead">A learning path instead of a link dump: six tracks, each with a recommended order,
+                Markdown guides and runnable notebooks, from linear algebra through agentic AI.</p>
+              <ul class="pm-points">
+                <li>Six tracks spanning data analysis, ML, deep learning, agentic AI and data engineering.</li>
+                <li>Every topic ships with a runnable notebook, not just prose.</li>
+                <li>Published as a browsable site with 3 stars on GitHub.</li>
+              </ul>
+            </template>
           </article>
 
           <!-- Board Games -->
@@ -752,75 +764,25 @@
             <div class="project-body">
               <p class="project-meta mono">2025 &ndash; 2026 &middot; CS213 team project</p>
               <h3>Board Games &mdash; 13 Variations</h3>
-              <p>Team project extending a provided generic OOP framework into 13 Tic-Tac-Toe variants, with Doxygen
-                documentation and optional AI players.</p>
+              <p class="project-blurb">Team project extending a generic OOP framework into 13 Tic-Tac-Toe variants,
+                with Doxygen documentation and optional AI players.</p>
               <p class="project-tech">C++ &middot; OOP &middot; Doxygen &middot; AI players</p>
               <div class="project-links">
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
                 <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Board_Games-Assignment_3"
                   target="_blank" rel="noopener">Repo</a>
               </div>
             </div>
-          </article>
-
-          <!-- Library Management System -->
-          <article class="project-card reveal" data-cat="systems">
-            <div class="project-media">
-              <div class="cover" aria-hidden="true">
-                <span class="cover-tag mono">java / console</span>
-                <span class="cover-title">LMS<span class="cover-accent">.</span>java</span>
-                <div class="cover-code" style="margin-top:8px">
-                  <div><span class="c-kw">class</span> <span class="c-fn">Library</span> {</div>
-                  <div>&nbsp;&nbsp;List&lt;Book&gt; shelf;</div>
-                  <div>&nbsp;&nbsp;<span class="c-kw">void</span> <span class="c-fn">lend</span>(User u) { ... }</div>
-                  <div>}</div>
-                </div>
-                <span class="cover-grid"></span>
-              </div>
-              <div class="project-metric" aria-hidden="true">
-                <span class="mono">Java &middot; OOP</span>
-                <span class="mono">Crash-proof console UI</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Java OOP</p>
-              <h3>Library Management System</h3>
-              <p>Interactive library system in Java with a colourful console UI, dynamic in-memory storage,
-                object-oriented design and defensive exception handling for a crash-proof experience.</p>
-              <p class="project-tech">Java &middot; OOP &middot; CLI &middot; Exception handling</p>
-              <div class="project-links">
-                <a class="btn btn-sm btn-ghost" href="https://github.com/Yosef-Ibrahim/Library-Management-System-Java"
-                  target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Spa7a -->
-          <article class="project-card reveal" data-cat="web">
-            <div class="project-media">
-              <div class="cover" aria-hidden="true">
-                <span class="cover-tag mono">bilingual / rtl</span>
-                <span class="cover-title">SPA<span class="cover-accent">7</span>A</span>
-                <span class="cover-sub mono">دليل السباحة الشامل</span>
-                <span class="cover-grid"></span>
-              </div>
-              <div class="project-metric" aria-hidden="true">
-                <span class="mono">Arabic + English</span>
-                <span class="mono">Live site</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <p class="project-meta mono">2026 &middot; Bilingual content site</p>
-              <h3>Spa7a &mdash; Swimming Guide</h3>
-              <p>A bilingual Arabic/English swimming guide built for Matareya Sports Club: drills, technique
-                breakdowns, planes of movement, energy systems and training levels &mdash; a complete coaching
-                reference for beginners through competitors.</p>
-              <p class="project-tech">HTML &middot; CSS &middot; JavaScript &middot; RTL &middot; Bilingual UX</p>
-              <div class="project-links">
-                <a class="btn btn-sm btn-primary" href="https://spa7a.vercel.app" target="_blank" rel="noopener">Live
-                  Demo</a>
-                <span class="private-note mono">Private repo</span>
-              </div>
-            </div>
+            <template class="project-detail">
+              <p class="pm-lead">A team project for CS213 (Object-Oriented Programming) at Cairo University: one
+                generic board-game framework, thirteen playable Tic-Tac-Toe variants, and documentation a grader can
+                actually follow.</p>
+              <ul class="pm-points">
+                <li>13 distinct variants built by extending the provided framework.</li>
+                <li>Doxygen-generated documentation across the codebase.</li>
+                <li>Optional AI players and a clean separation between game rules and UI.</li>
+              </ul>
+            </template>
           </article>
 
           <!-- ATHATHI -->
@@ -846,14 +808,25 @@
               <h3>ATHATHI &ndash; AI Furniture Platform <a class="badge"
                   href="https://drive.google.com/file/d/1Bi9aVKtR_96n1kED7hbV67a1VQJkPo_s/view?usp=drive_link"
                   target="_blank" rel="noopener">2nd Place</a></h3>
-              <p>AI platform for room design, personalised furniture recommendations, and pre-purchase visualisation.
-              </p>
+              <p class="project-blurb">AI platform for room design, personalised furniture recommendations and
+                pre-purchase visualisation &mdash; awarded 2nd place at the Star Hackathon.</p>
               <p class="project-tech">AI/ML &middot; Data Analysis &middot; UI/UX &middot; Git</p>
               <div class="project-links">
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
                 <a class="btn btn-sm btn-ghost" href="https://github.com/ATHATHI/ATHATHI-Star-Hackathon" target="_blank"
                   rel="noopener">Repo</a>
               </div>
             </div>
+            <template class="project-detail">
+              <p class="pm-lead">A hackathon build that lets someone design a room, get furniture that actually fits the
+                space, and see it before buying. The team placed second; the certificate is linked from the card badge.
+              </p>
+              <ul class="pm-points">
+                <li>Room design flow with personalised furniture recommendations.</li>
+                <li>Pre-purchase visualisation to reduce return risk.</li>
+                <li>2nd place at the Star Union Star Hackathon, 2026.</li>
+              </ul>
+            </template>
           </article>
 
           <!-- Global Philanthropy -->
@@ -872,15 +845,25 @@
             <div class="project-body">
               <p class="project-meta mono">2026 &middot; Database Engineering</p>
               <h3>Global Philanthropy &amp; Impact Tracker</h3>
-              <p>5+ entity ERD with MS SQL Server via raw DDL, paired with a full C# desktop application &mdash; no
-                ORM.</p>
+              <p class="project-blurb">5+ entity ERD in MS SQL Server with raw DDL, paired with a full C# desktop
+                application &mdash; no ORM.</p>
               <p class="project-tech">C# &middot; MS SQL &middot; Raw SQL &middot; ERD</p>
               <div class="project-links">
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
                 <a class="btn btn-sm btn-ghost"
                   href="https://github.com/Yosef-Ibrahim/The-Global-Philanthropy-and-Impact-Tracker" target="_blank"
                   rel="noopener">Repo</a>
               </div>
             </div>
+            <template class="project-detail">
+              <p class="pm-lead">A database course project taken further than the brief: a normalised schema written by
+                hand, wired to a working desktop client.</p>
+              <ul class="pm-points">
+                <li>5+ entity ERD modelled and implemented in MS SQL Server via raw DDL.</li>
+                <li>Full C# desktop application on top, with no ORM in between.</li>
+                <li>Queries, constraints and reporting exercised directly through SQL.</li>
+              </ul>
+            </template>
           </article>
 
           <!-- Sales & BI Excel -->
@@ -903,15 +886,25 @@
             <div class="project-body">
               <p class="project-meta mono">2026 &middot; Data Analysis</p>
               <h3>Sales &amp; BI &ndash; Excel Analytics Project</h3>
-              <p>Full BI pipeline on real-world retail data: cleaning, segmentation, pivot modelling, and KPI
-                dashboards &mdash; reduced manual reporting by ~60%.</p>
+              <p class="project-blurb">Full BI pipeline on retail data &mdash; cleaning, segmentation, pivot modelling
+                and KPI dashboards &mdash; cutting manual reporting by roughly 60%.</p>
               <p class="project-tech">Excel (Advanced) &middot; Power BI</p>
               <div class="project-links">
+                <button type="button" class="btn btn-sm btn-primary project-more-btn" aria-haspopup="dialog">More</button>
                 <a class="btn btn-sm btn-ghost"
                   href="https://drive.google.com/drive/folders/1AM8wvPD2abSNsIe_RxFG7Zj3Av_Ir4mC" target="_blank"
                   rel="noopener">View Project</a>
               </div>
             </div>
+            <template class="project-detail">
+              <p class="pm-lead">A practical answer to a messy retail workbook: clean the data once, model it properly,
+                and replace repetitive reporting with dashboards people can read.</p>
+              <ul class="pm-points">
+                <li>Data cleaning and customer segmentation before any charting.</li>
+                <li>Pivot models and KPI dashboards covering sales, margin and performance.</li>
+                <li>Cut manual reporting effort by approximately 60%.</li>
+              </ul>
+            </template>
           </article>
 
           <!-- Private builds -->
@@ -1361,6 +1354,21 @@
     <p id="lightboxCaption" class="lightbox-caption mono"></p>
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext"
       aria-label="Next certificate">&#8250;</button>
+  </dialog>
+
+  <!-- Project detail dialog -->
+  <dialog class="project-modal" id="projectModal" aria-labelledby="pmTitle">
+    <button type="button" class="pm-close" id="pmClose" aria-label="Close project details">&times;</button>
+    <div class="pm-scroll">
+      <div class="pm-media" id="pmMedia"></div>
+      <div class="pm-body">
+        <p class="project-meta mono" id="pmMeta"></p>
+        <h2 class="pm-title" id="pmTitle"></h2>
+        <div class="pm-content" id="pmContent"></div>
+        <p class="project-tech" id="pmTech"></p>
+        <div class="pm-links" id="pmLinks"></div>
+      </div>
+    </div>
   </dialog>
 
   <script src="script.js" defer></script>

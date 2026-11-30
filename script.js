@@ -819,6 +819,111 @@
     }, { once: true });
   });
 
+  /* ---------------- Project detail dialog ---------------- */
+  (function () {
+    var modal = $('#projectModal');
+    if (!modal) return;
+    var pmMedia = $('#pmMedia');
+    var pmTitle = $('#pmTitle');
+    var pmMeta = $('#pmMeta');
+    var pmContent = $('#pmContent');
+    var pmTech = $('#pmTech');
+    var pmLinks = $('#pmLinks');
+    var pmClose = $('#pmClose');
+    var lastTrigger = null;
+
+    function openProject(btn) {
+      var card = btn.closest('.project-card');
+      if (!card) return;
+      lastTrigger = btn;
+
+      var title = card.querySelector('.project-body h3');
+      var meta = card.querySelector('.project-meta');
+      var tech = card.querySelector('.project-tech');
+      var img = card.querySelector('.project-media img');
+      var visual = img ? img : card.querySelector('.project-media .cover, .project-media .media-placeholder');
+
+      pmTitle.textContent = title ? title.textContent.replace(/\s+/g, ' ').trim() : 'Project';
+      pmMeta.textContent = meta ? meta.textContent.trim() : '';
+      pmMeta.hidden = !pmMeta.textContent;
+      pmTech.textContent = tech ? tech.textContent.trim() : '';
+      pmTech.hidden = !pmTech.textContent;
+
+      pmMedia.textContent = '';
+      if (visual) {
+        var clone = visual.cloneNode(true);
+        clone.removeAttribute('loading');
+        clone.removeAttribute('aria-hidden');
+        pmMedia.appendChild(clone);
+      }
+
+      pmContent.textContent = '';
+      var tpl = card.querySelector('template.project-detail');
+      if (tpl && tpl.content) pmContent.appendChild(tpl.content.cloneNode(true));
+
+      pmLinks.textContent = '';
+      var links = card.querySelector('.project-links');
+      if (links) {
+        Array.prototype.forEach.call(links.children, function (child) {
+          if (child.classList.contains('project-more-btn')) return;
+          pmLinks.appendChild(child.cloneNode(true));
+        });
+      }
+      pmLinks.hidden = !pmLinks.children.length;
+
+      if (typeof modal.showModal === 'function') modal.showModal();
+      else modal.setAttribute('open', '');
+      document.documentElement.classList.add('modal-open');
+      if (pmClose) pmClose.focus();
+    }
+
+    function cleanup() {
+      document.documentElement.classList.remove('modal-open');
+      pmContent.textContent = '';
+      pmMedia.textContent = '';
+    }
+
+    function restoreFocus() {
+      if (!lastTrigger) return;
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
+
+    function closeProject() {
+      cleanup();
+      if (typeof modal.close === 'function') {
+        if (modal.open) modal.close();
+      } else {
+        modal.removeAttribute('open');
+      }
+      window.setTimeout(restoreFocus, 0);
+    }
+
+    $$('.project-more-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { openProject(btn); });
+    });
+    if (pmClose) pmClose.addEventListener('click', closeProject);
+    // Some engines dispatch `close` late or not at all; cleanup runs in closeProject,
+    // and these listeners catch Escape, backdrop and native closes as a backstop.
+    modal.addEventListener('close', function () {
+      cleanup();
+      window.setTimeout(restoreFocus, 0);
+    });
+    modal.addEventListener('cancel', function () {
+      cleanup();
+      window.setTimeout(restoreFocus, 0);
+    });
+    modal.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeProject();
+      }
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeProject();
+    });
+  })();
+
   /* initial paint */
   measureScrollMax();
   onScroll();
