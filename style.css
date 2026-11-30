@@ -256,7 +256,10 @@ button { background: none; border: none; cursor: pointer; }
   border-radius: 4px;
   padding: 1px 5px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
+.cmdk-btn { flex: none; }
+.cmdk-btn kbd { padding-inline: 6px; }
 .icon-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-2); }
 
 .nav-cv {
@@ -1721,9 +1724,13 @@ html.modal-open, html.modal-open body { overflow: hidden; }
 /* =========================================================
    Responsive
    ========================================================= */
-@media (max-width: 1080px) {
+@media (max-width: 1279px) {
   .nav-links a { padding: 6px 7px; font-size: 0.77rem; }
   .nav-num { display: none; }
+  .nav-inner { gap: 12px; }
+}
+
+@media (max-width: 1080px) {
   .cmdk-btn kbd { display: none; }
 }
 
@@ -1739,7 +1746,7 @@ html.modal-open, html.modal-open body { overflow: hidden; }
   .lab-stage { height: 230px; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   .nav-links {
     position: absolute;
     top: 100%;
