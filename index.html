@@ -707,16 +707,12 @@
           <!-- ATHATHI -->
           <article class="project-card reveal" data-cat="ai">
             <div class="project-media">
-              <div class="media-placeholder" role="img" aria-label="Screenshots coming soon for ATHATHI">
-                <span class="media-placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <circle cx="9" cy="10" r="1.6" />
-                    <path d="M4 17l5-4 4 3 3-2 4 3" />
-                  </svg>
-                </span>
-                <span>Screenshots coming soon</span>
-              </div>
+              <picture>
+                <source srcset="assets/img/athathi-concept.webp" type="image/webp">
+                <img src="assets/img/athathi-concept.jpg" width="1280" height="691" loading="lazy"
+                  decoding="async"
+                  alt="Concept interior visual for ATHATHI: a warm living room with a linen sofa and sage accent chair">
+              </picture>
               <div class="project-metric" aria-hidden="true">
                 <span class="mono">2nd Place</span>
                 <span class="mono">Star Hackathon</span>
@@ -738,13 +734,18 @@
             </div>
             <template class="project-detail">
               <p class="pm-lead">A hackathon build that lets someone design a room, get furniture that actually fits the
-                space, and see it before buying. The team placed second; the certificate is linked from the card badge.
+                space, and see it before buying. The team placed second at the Star Union Star Hackathon, 2026.
               </p>
               <ul class="pm-points">
                 <li>Room design flow with personalised furniture recommendations.</li>
                 <li>Pre-purchase visualisation to reduce return risk.</li>
                 <li>2nd place at the Star Union Star Hackathon, 2026.</li>
               </ul>
+              <div class="pm-gallery">
+                <img src="assets/img/athathi-certificate.webp" width="1150" height="790" loading="lazy"
+                  decoding="async"
+                  alt="Certificate of Appreciation awarding 2nd place at the Star Hackathon to Youssef Ibrahim">
+              </div>
             </template>
           </article>
 
@@ -788,15 +789,12 @@
           <!-- Sales & BI Excel -->
           <article class="project-card reveal" data-cat="powerbi">
             <div class="project-media">
-              <div class="media-placeholder" role="img"
-                aria-label="Screenshots coming soon for the Sales and BI Excel project">
-                <span class="media-placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-                  </svg>
-                </span>
-                <span>Screenshots coming soon</span>
-              </div>
+              <picture>
+                <source srcset="assets/img/sales-dashboard.webp" type="image/webp">
+                <img src="assets/img/sales-dashboard.jpg" width="1280" height="569" loading="lazy"
+                  decoding="async"
+                  alt="Business Intelligence Sales Hub dashboard with sales trend, product sales and customer segment charts">
+              </picture>
               <div class="project-metric" aria-hidden="true">
                 <span class="mono">~60% less manual reporting</span>
                 <span class="mono">Retail KPI dashboards</span>
@@ -823,6 +821,12 @@
                 <li>Pivot models and KPI dashboards covering sales, margin and performance.</li>
                 <li>Cut manual reporting effort by approximately 60%.</li>
               </ul>
+              <div class="pm-gallery">
+                <img src="assets/img/sales-model.webp" width="1200" height="573" loading="lazy" decoding="async"
+                  alt="Power Pivot star schema with Fact_Sales linked to product, store, customer and date dimensions">
+                <img src="assets/img/sales-table.webp" width="1280" height="697" loading="lazy" decoding="async"
+                  alt="Cleaned fact table with transaction date, stock, product, customer, store and quantity columns">
+              </div>
             </template>
           </article>
 
