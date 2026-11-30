@@ -163,6 +163,7 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     revealTargets.forEach(function (el) { revealObserver.observe(el); });
+    window.__portfolioReady = true;
 
     // Safety net: if anything is still hidden after the page settles.
     window.setTimeout(function () {
@@ -170,6 +171,7 @@
     }, 8000);
   } else {
     revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
+    window.__portfolioReady = true;
   }
 
   // Reveal the target section immediately on in-page navigation.
@@ -292,7 +294,7 @@
   }
 
   if (terminalBody && !/[?&]noterm/.test(window.location.search)) {
-    var startTerminal = function () { window.setTimeout(initTerminal, 400); };
+    var startTerminal = function () { initTerminal(); };
     if (document.readyState === 'complete') startTerminal();
     else window.addEventListener('load', startTerminal, { once: true });
   }

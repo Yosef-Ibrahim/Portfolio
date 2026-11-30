@@ -22,6 +22,15 @@
   <script>
     (function () {
       document.documentElement.classList.add('js');
+
+      // Progressive enhancement: if the main bundle never initialises (blocked,
+      // stale cache, parse error), reveal every gated block anyway.
+      window.setTimeout(function () {
+        if (window.__portfolioReady) return;
+        var gated = document.querySelectorAll('.reveal');
+        for (var i = 0; i < gated.length; i++) gated[i].classList.add('is-visible');
+      }, 1500);
+
       try {
         var saved = localStorage.getItem('portfolio-theme');
         var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -31,6 +40,9 @@
       }
     })();
   </script>
+  <link rel="preload" as="image" type="image/webp"
+    imagesrcset="assets/img/portrait-480.webp 480w, assets/img/portrait.webp 640w"
+    imagesizes="(max-width: 720px) calc(100vw - 36px), 360px" fetchpriority="high">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -169,7 +181,7 @@
               <source srcset="assets/img/portrait-480.jpg 480w, assets/img/portrait.jpg 640w"
                 sizes="(max-width: 720px) 100vw, 330px" type="image/jpeg">
               <img src="assets/img/portrait.jpg" width="640" height="760" alt="Portrait of Youssef Ibrahim Mohamed"
-                class="hero-photo-img" fetchpriority="high">
+                class="hero-photo-img" loading="eager" decoding="async" fetchpriority="high">
             </picture>
             <figcaption class="portrait-tag">
               <span class="mono">Cairo, EG</span>

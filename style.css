@@ -510,24 +510,27 @@ html[data-theme="light"] .theme-icon-sun { opacity: 1; transform: scale(1) rotat
 
 .portrait-frame {
   position: relative;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
   background:
-    linear-gradient(160deg, var(--surface-2), transparent 60%),
+    linear-gradient(145deg, color-mix(in srgb, var(--accent) 9%, var(--surface-2)), transparent 58%),
     var(--surface);
   padding: 10px;
-  box-shadow: var(--shadow);
-  max-width: 330px;
+  box-shadow: var(--shadow), 0 0 34px -22px var(--glow);
+  max-width: 356px;
   width: 100%;
   align-self: flex-end;
 }
 .hero-photo-img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 22%;
-  border-radius: 13px;
+  aspect-ratio: 640 / 760;
+  object-fit: contain;
+  object-position: center;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--terminal-bg);
 }
 .portrait-tag {
   display: flex;
@@ -986,9 +989,19 @@ html[data-theme="light"] .theme-icon-sun { opacity: 1; transform: scale(1) rotat
   gap: 6px;
   padding: 30px 14px 12px;
   background: linear-gradient(180deg, transparent, rgba(8, 12, 9, 0.82));
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.35s var(--ease);
+}
+/* Hide the chips only when JavaScript is running; no-JS keeps them readable. */
+html.js .project-metric {
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 0.3s ease, transform 0.35s var(--ease);
+}
+html.js .project-card:hover .project-metric,
+html.js .project-card:focus-within .project-metric {
+  opacity: 1;
+  transform: translateY(0);
 }
 .project-metric span {
   font-size: 0.63rem;
@@ -1625,7 +1638,7 @@ a.contact-item:hover { border-color: var(--accent); background: var(--accent-sof
   .hero { padding-top: 44px; }
   .hero-side { flex-direction: column; }
   .portrait-frame { max-width: none; align-self: stretch; }
-  .portrait-frame .hero-photo-img { aspect-ratio: 16 / 10; }
+  .portrait-frame .hero-photo-img { aspect-ratio: 640 / 760; }
   .terminal { max-width: none; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .timeline { padding-left: 22px; }
